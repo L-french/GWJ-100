@@ -1,1 +1,0 @@
-This is a template for desktop Godot games, similar to [Maaack's Game Template](https://store.godotengine.org/asset/maaack/maaacks-game-template/). It's tuned for the author's personal preferences, and includes a scene changer with fade-in, audio manager, and a basic menu system.
