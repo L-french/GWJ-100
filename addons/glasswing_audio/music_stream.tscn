@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://dkb820gv2n1eh"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer" unique_id=1903228757]
+bus = &"Music"

@@ -1,0 +1,4 @@
+*.translation
+.godot/
+/android/
+.export/

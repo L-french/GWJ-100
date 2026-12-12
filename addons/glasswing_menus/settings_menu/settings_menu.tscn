@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://ddve3yqai6hxv"]
+
+[ext_resource type="Script" uid="uid://bqd6c6p8ryy2r" path="res://addons/glasswing_menus/settings_menu/settings_menu.gd" id="1_b5pv3"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_7liso"]
+size = Vector2(24, 24)
+
+[node name="SettingsMenu" type="PanelContainer" unique_id=498356811]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -168.5
+offset_top = -20.0
+offset_right = 168.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b5pv3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=259731219]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="VBoxContainer" unique_id=2126551815]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+icon = SubResource("PlaceholderTexture2D_7liso")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=1363015775]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=1972129731]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="GameplayContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=637058744]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/VBoxContainer/GameplayContainer" unique_id=382010045]
+layout_mode = 2
+text = "Gameplay"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/ScrollContainer/VBoxContainer/GameplayContainer" unique_id=57560582]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="VideoContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=2122611322]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/VBoxContainer/VideoContainer" unique_id=1203293682]
+layout_mode = 2
+text = "Video"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/ScrollContainer/VBoxContainer/VideoContainer" unique_id=833746711]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/VBoxContainer/VideoContainer/GridContainer" unique_id=224222150]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+text = "Window Mode"
+horizontal_alignment = 2
+
+[node name="WindowModeButton" type="OptionButton" parent="VBoxContainer/ScrollContainer/VBoxContainer/VideoContainer/GridContainer" unique_id=197239168]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Borderless Fullscreen"
+popup/item_0/id = 0
+popup/item_1/text = "Exclusive Fullscreen"
+popup/item_1/id = 1
+popup/item_2/text = "Windowed"
+popup/item_2/id = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/ScrollContainer/VBoxContainer/VideoContainer/GridContainer" unique_id=282602318]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+text = "VSync"
+horizontal_alignment = 2
+
+[node name="VSyncButton" type="CheckButton" parent="VBoxContainer/ScrollContainer/VBoxContainer/VideoContainer/GridContainer" unique_id=1813395933]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="AudioContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1114204868]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/VBoxContainer/AudioContainer" unique_id=1273092083]
+layout_mode = 2
+text = "Audio"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/ScrollContainer/VBoxContainer/AudioContainer" unique_id=426333827]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/VBoxContainer/AudioContainer/GridContainer" unique_id=23210906]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+text = "Main Volume"
+horizontal_alignment = 2
+
+[node name="MainVolSlider" type="HSlider" parent="VBoxContainer/ScrollContainer/VBoxContainer/AudioContainer/GridContainer" unique_id=1451302247]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.9
+
+[node name="Label2" type="Label" parent="VBoxContainer/ScrollContainer/VBoxContainer/AudioContainer/GridContainer" unique_id=785740895]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+text = "SFX Volume"
+horizontal_alignment = 2
+
+[node name="SFXVolSlider" type="HSlider" parent="VBoxContainer/ScrollContainer/VBoxContainer/AudioContainer/GridContainer" unique_id=1305221136]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.9
+
+[node name="Label3" type="Label" parent="VBoxContainer/ScrollContainer/VBoxContainer/AudioContainer/GridContainer" unique_id=721227508]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+text = "Music Volume"
+horizontal_alignment = 2
+
+[node name="MusicVolSlider" type="HSlider" parent="VBoxContainer/ScrollContainer/VBoxContainer/AudioContainer/GridContainer" unique_id=1457739268]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.8
+
+[connection signal="pressed" from="VBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="item_selected" from="VBoxContainer/ScrollContainer/VBoxContainer/VideoContainer/GridContainer/WindowModeButton" to="." method="_on_window_mode_button_item_selected"]
+[connection signal="toggled" from="VBoxContainer/ScrollContainer/VBoxContainer/VideoContainer/GridContainer/VSyncButton" to="." method="_on_vsync_button_toggled"]
+[connection signal="value_changed" from="VBoxContainer/ScrollContainer/VBoxContainer/AudioContainer/GridContainer/MainVolSlider" to="." method="_on_main_vol_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/ScrollContainer/VBoxContainer/AudioContainer/GridContainer/SFXVolSlider" to="." method="_on_sfx_vol_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/ScrollContainer/VBoxContainer/AudioContainer/GridContainer/MusicVolSlider" to="." method="_on_music_vol_slider_value_changed"]
