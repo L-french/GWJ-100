@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://6uj1w03nx6w8"]
+
+[ext_resource type="Script" uid="uid://cpy0induuty34" path="res://scenes/levels/safe_screen/safe_screen.gd" id="1_pphw4"]
+[ext_resource type="Texture2D" uid="uid://cs8tc4hh1am6n" path="res://assets/safe_screen/dial.png" id="2_iwkmf"]
+[ext_resource type="Script" uid="uid://b11x4s0b54tej" path="res://scenes/levels/safe_screen/dial.gd" id="3_rmdgw"]
+
+[node name="SafeScreen" type="Node2D" unique_id=946241390]
+script = ExtResource("1_pphw4")
+
+[node name="Dial" type="Sprite2D" parent="." unique_id=234082057]
+position = Vector2(700, 270)
+rotation = -0.13962634
+texture = ExtResource("2_iwkmf")
+script = ExtResource("3_rmdgw")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=106442437]
+position = Vector2(700, 40)
+polygon = PackedVector2Array(-8, -8, 8, -8, 0, 16)
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1346190499]
+
+[node name="MarginContainer" type="MarginContainer" parent="UILayer" unique_id=269575773]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_constants/margin_left = 300
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/MarginContainer" unique_id=603611943]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="CodeLabel" type="Label" parent="UILayer/MarginContainer/VBoxContainer" unique_id=2052303762]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "#-#-#"
+horizontal_alignment = 1
+
+[node name="ResetButton" type="Button" parent="UILayer/MarginContainer/VBoxContainer" unique_id=1653688666]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+text = "Reset"
+
+[connection signal="segment_changed" from="Dial" to="." method="_on_dial_segment_changed"]
+[connection signal="pressed" from="UILayer/MarginContainer/VBoxContainer/ResetButton" to="." method="_on_reset_button_pressed"]
