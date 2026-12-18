@@ -37,6 +37,7 @@ alignment = 1
 [node name="CodeLabel" type="Label" parent="UILayer/MarginContainer/VBoxContainer" unique_id=2052303762]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 1
 theme_override_font_sizes/font_size = 48
 text = "#-#-#"
 horizontal_alignment = 1

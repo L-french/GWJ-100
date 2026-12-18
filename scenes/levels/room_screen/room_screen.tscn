@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b7u1eu6resxxw"]
+
+[ext_resource type="Script" uid="uid://cqcche737v5eh" path="res://scenes/levels/room_screen/room_screen.gd" id="1_dbcl7"]
+[ext_resource type="PackedScene" uid="uid://cxrc4eno5xeis" path="res://scenes/levels/room_screen/safe_button.tscn" id="1_u2qga"]
+
+[node name="RoomScreen" type="Node2D" unique_id=729203804]
+script = ExtResource("1_dbcl7")
+
+[node name="RopeButton" type="Button" parent="." unique_id=933858555]
+unique_name_in_owner = true
+offset_left = 783.0
+offset_top = 20.0
+offset_right = 932.0
+offset_bottom = 522.0
+text = "Rope"
+
+[node name="SafeContainer" type="GridContainer" parent="." unique_id=854072361]
+unique_name_in_owner = true
+offset_left = 133.0
+offset_top = 62.0
+offset_right = 689.0
+offset_bottom = 507.0
+columns = 5
+
+[node name="SafeButton" parent="SafeContainer" unique_id=432476385 instance=ExtResource("1_u2qga")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[connection signal="safe_selected" from="." to="." method="_on_safe_selected"]
+[connection signal="pressed" from="RopeButton" to="." method="_on_rope_button_pressed"]

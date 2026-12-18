@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cxrc4eno5xeis"]
+
+[node name="SafeButton" type="Button" unique_id=432476385]
+custom_minimum_size = Vector2(100, 75)
+text = "04"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1398498363]
+z_index = -1
+custom_minimum_size = Vector2(100, 75)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
