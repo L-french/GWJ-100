@@ -11,6 +11,7 @@ class RunState extends Resource:
 	var level := 1
 	var layout := SafeLayout.new_random()
 	var is_escape_possible := false
+	var last_safe: SafeDefinition
 
 
 class SafeLayout extends Resource:
@@ -22,6 +23,7 @@ class SafeLayout extends Resource:
 
 		var goal_safe = SafeDefinition.random_tier3()
 		goal_safe.is_goal = true
+		goal_safe.note = "Success! You're free to leave."
 		layout.safes.append(goal_safe)
 
 		var needs_lowtier_note: Array[SafeDefinition] = []
@@ -37,13 +39,13 @@ class SafeLayout extends Resource:
 		needs_lowtier_note.append(hint_safe_2)
 
 		var hint_safe_3 = SafeDefinition.random_tier3(get_numbers(layout.safes))
-		hint_safe_3.note = "The secret safe is #%d." % goal_safe.number
+		hint_safe_3.note = "The secret safe is #%02d." % goal_safe.number
 		layout.safes.append(hint_safe_3)
 		needs_lowtier_note.append(hint_safe_3)
 
 		for safe in needs_lowtier_note:
 			var note_safe = SafeDefinition.random_tier1(get_numbers(layout.safes))
-			note_safe.note = "The code to safe %d is %d%d%d" % [
+			note_safe.note = "The code to safe %02d is %d-%d-%d" % [
 				safe.number,
 				safe.code.x,
 				safe.code.y,
@@ -51,9 +53,14 @@ class SafeLayout extends Resource:
 			]
 			layout.safes.append(note_safe)
 
+		for _i in range(25 - layout.safes.size()):
+			var trash_safe = SafeDefinition.random_tier1(get_numbers(layout.safes))
+			layout.safes.append(trash_safe)
+
 		layout.safes.shuffle()
-		for safe in layout.safes:
-			safe.print_debug_info()
+		if OS.is_debug_build():
+			for safe in layout.safes:
+				safe.print_debug_info()
 
 		return layout
 
@@ -115,7 +122,7 @@ class SafeDefinition extends Resource:
 
 
 	func print_debug_info() -> void:
-		print("Safe %0d:" % number)
+		print("Safe %02d:" % number)
 		print("--------")
 		print("Code:     %d%d%d" % [code.x, code.y, code.z])
 		print("Is goal?  %s" % is_goal)

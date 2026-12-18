@@ -12,7 +12,7 @@ offset_left = 783.0
 offset_top = 20.0
 offset_right = 932.0
 offset_bottom = 522.0
-text = "Rope"
+text = "Click to Escape"
 
 [node name="SafeContainer" type="GridContainer" parent="." unique_id=854072361]
 unique_name_in_owner = true

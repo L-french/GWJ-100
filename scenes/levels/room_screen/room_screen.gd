@@ -19,7 +19,9 @@ func _ready() -> void:
 		var callback := func() -> void:
 			safe_selected.emit(def.number)
 		var button: Button = safe_button.instantiate()
-		button.text = "%0d" % def.number
+		button.text = "%02d" % def.number
+		if def.is_opened:
+			button.text += " (open)"
 		match def.tier:
 			RunData.SafeDefinition.Tier.ONE:
 				button.self_modulate = Color.GREEN
@@ -32,7 +34,10 @@ func _ready() -> void:
 
 
 func _on_safe_selected(safe_num: int) -> void:
-	pass # Replace with function body.
+	for safe in RunData.state.layout.safes:
+		if safe.number == safe_num:
+			RunData.state.last_safe = safe
+			SceneChanger.change_scene_to_file("uid://6uj1w03nx6w8")
 
 
 func _on_rope_button_pressed() -> void:

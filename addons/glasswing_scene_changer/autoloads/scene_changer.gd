@@ -29,8 +29,8 @@ func change_scene_to_file(path: String, fade_length := 0.0, pause_scene := true)
 
 	if fade_length > 0.0:
 		await _fade_in(fade_length)
-	if pause_scene:
-		get_tree().current_scene.process_mode = old_process_mode
+	# if pause_scene:
+	# 	get_tree().current_scene.process_mode = old_process_mode
 
 
 func _fade_in(length: float) -> void:

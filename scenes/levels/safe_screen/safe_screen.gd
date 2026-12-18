@@ -2,18 +2,33 @@ extends Node2D
 
 signal safe_cracked()
 
+@onready var number_label: Label = %NumberLabel
 @onready var code_label: Label = %CodeLabel
+@onready var note_label: Label = %NoteLabel
 @onready var reset_button: Button = %ResetButton
+@onready var closed_node: Node2D = %Closed
+@onready var closed_ui: CanvasLayer = %ClosedUI
 
 @export var target_code: Vector3i
 
 var current_code := Vector3i.ZERO
 var code_position := 0
 
+var _opened := false
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	if RunData.state.last_safe:
+		var def := RunData.state.last_safe
+		target_code = def.code
+		number_label.text = "#%02d" % def.number
+		note_label.text = def.note
+		_opened = def.is_opened
+
+	if _opened:
+		closed_node.visible = false
+		closed_ui.visible = false
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -61,3 +76,21 @@ func _on_reset_button_pressed() -> void:
 	current_code = Vector3i.ZERO
 	code_position = 0
 	update_label(current_code)
+
+
+func _on_safe_cracked() -> void:
+	print("Opened!")
+	closed_node.visible = false
+	closed_ui.visible = false
+
+	# TODO: We probably want an easier way of getting a safe of a particular number
+	for safe in RunData.state.layout.safes:
+		if safe.number == RunData.state.last_safe.number:
+			safe.is_opened = true
+
+	if RunData.state.last_safe.is_goal:
+		RunData.state.is_escape_possible = true
+
+
+func _on_return_button_pressed() -> void:
+	SceneChanger.change_scene_to_file("uid://b7u1eu6resxxw")
