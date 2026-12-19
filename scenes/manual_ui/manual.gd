@@ -5,8 +5,7 @@ var drag_initial_position := Vector2.ZERO
 
 var pages: Array[ManualPage] = [
 	load("res://data/01_intro_page.tres"),
-	load("res://data/01_intro_page.tres"),
-	load("res://data/01_intro_page.tres"),
+	load("res://data/02_tier_1.tres"),
 ]
 var page_index := 0
 

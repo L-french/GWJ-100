@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ManualPage" format=3 uid="uid://cg2ku2g8ga4ra"]
+
+[ext_resource type="Script" uid="uid://c6823irh4c1d1" path="res://source/classes/manual_page.gd" id="1_uohca"]
+
+[resource]
+script = ExtResource("1_uohca")
+contents = "LOREM IPSUM ET CETERA"
+metadata/_custom_type_script = "uid://c6823irh4c1d1"

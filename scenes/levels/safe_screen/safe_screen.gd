@@ -18,6 +18,12 @@ var current_code := Vector3i.ZERO
 var code_position := 0
 
 var _opened := false
+var _click_positions: Array[int] = []
+
+# TODOs:
+# - Instead of checking for the correct combo every new tick, add a "Open" button
+# (this makes it so the last digit can't be brute forced by spinning the dial 360 degrees)
+# - Treasure & collection
 
 
 func animate_click() -> void:
@@ -77,9 +83,38 @@ func _on_dial_segment_changed(new_segment: int, direction: Dial.Direction) -> vo
 				current_code.z = new_segment
 
 	update_label(current_code)
+	refresh_click_positions()
+	if _click_positions.has(new_segment):
+		animate_click()
 
 	if current_code == target_code:
 		safe_cracked.emit()
+
+
+func refresh_click_positions() -> void:
+	_click_positions.clear()
+	var target: int
+	match code_position:
+		0:
+			target = target_code.x
+		1:
+			target = target_code.y
+		_:
+			target = target_code.z
+
+	match target:
+		1:
+			_click_positions = [1]
+		2:
+			_click_positions = [1, 4]
+		3:
+			_click_positions = [1, 3, 5]
+		4:
+			_click_positions = [2, 3, 5, 6]
+		5:
+			_click_positions = [1, 2, 3, 4, 5]
+		6:
+			_click_positions = [1, 2, 3, 4, 5, 6]
 
 
 func update_label(value: Vector3i) -> void:

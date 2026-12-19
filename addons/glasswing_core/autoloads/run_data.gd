@@ -45,7 +45,7 @@ class SafeLayout extends Resource:
 		needs_lowtier_note.append(hint_safe_3)
 
 		for safe in needs_lowtier_note:
-			var note_safe = SafeDefinition.random_tier1(get_numbers(layout.safes))
+			var note_safe = SafeDefinition.random_tier1_or_2(get_numbers(layout.safes))
 			note_safe.note = "The code to safe %02d is %d-%d-%d" % [
 				safe.number,
 				safe.code.x,
@@ -54,8 +54,9 @@ class SafeLayout extends Resource:
 			]
 			layout.safes.append(note_safe)
 
+		# TODO: Decoys
 		for _i in range(25 - layout.safes.size()):
-			var trash_safe = SafeDefinition.random_tier1(get_numbers(layout.safes))
+			var trash_safe = SafeDefinition.random_tier1_or_2(get_numbers(layout.safes))
 			layout.safes.append(trash_safe)
 
 		layout.safes.shuffle()
@@ -109,6 +110,18 @@ class SafeDefinition extends Resource:
 		return create(Tier.THREE, Vector3i(x, y, z), num_range.pick_random())
 
 
+	static func random_tier2(used_numbers: Array[int] = []) -> SafeDefinition:
+		var x := randi_range(1, 6)
+		var y := randi_range(1, 6)
+		var z := randi_range(1, 6)
+		var num_range = range(1, 67).filter(
+			func(x):
+				return not used_numbers.has(x),
+		)
+
+		return create(Tier.TWO, Vector3i(x, y, z), num_range.pick_random())
+
+
 	static func random_tier1(used_numbers: Array[int] = []) -> SafeDefinition:
 		var num_range = range(11, 67).filter(
 			func(x):
@@ -120,6 +133,13 @@ class SafeDefinition extends Resource:
 		var z: int = number % 10
 
 		return create(Tier.ONE, Vector3i(x, y, z), number)
+
+
+	static func random_tier1_or_2(used_numbers: Array[int] = []) -> SafeDefinition:
+		if randf() < 0.5:
+			return random_tier1(used_numbers)
+		else:
+			return random_tier2(used_numbers)
 
 
 	func print_debug_info() -> void:
