@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ManualPage" format=3 uid="uid://cxq5q3elea71j"]
+
+[ext_resource type="Script" uid="uid://c6823irh4c1d1" path="res://source/classes/manual_page.gd" id="1_j1prd"]
+
+[resource]
+script = ExtResource("1_j1prd")
+contents = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+metadata/_custom_type_script = "uid://c6823irh4c1d1"

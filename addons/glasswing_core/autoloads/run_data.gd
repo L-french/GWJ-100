@@ -12,6 +12,7 @@ class RunState extends Resource:
 	var layout := SafeLayout.new_random()
 	var is_escape_possible := false
 	var last_safe: SafeDefinition
+	var last_manual_page := 0
 
 
 class SafeLayout extends Resource:

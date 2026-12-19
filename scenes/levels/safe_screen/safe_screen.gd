@@ -9,12 +9,35 @@ signal safe_cracked()
 @onready var closed_node: Node2D = %Closed
 @onready var closed_ui: CanvasLayer = %ClosedUI
 
+@onready var noise_sprite: Sprite2D = %NoiseSprite
+var _noise_tween: Tween
+
 @export var target_code: Vector3i
 
 var current_code := Vector3i.ZERO
 var code_position := 0
 
 var _opened := false
+
+
+func animate_click() -> void:
+	if _noise_tween:
+		_noise_tween.kill()
+	_noise_tween = create_tween() \
+			.set_ease(Tween.EASE_OUT) \
+			.set_trans(Tween.TRANS_EXPO) \
+			.set_parallel()
+	noise_sprite.self_modulate.a = 1.0
+	var inital_pos := noise_sprite.position
+	var initial_scale := noise_sprite.scale
+
+	noise_sprite.position += Vector2(10, -10)
+	noise_sprite.scale = Vector2(initial_scale.x * 1.1, initial_scale.y * 1.1)
+
+	_noise_tween.tween_property(noise_sprite, "self_modulate:a", 0.0, 0.5)
+	_noise_tween.tween_property(noise_sprite, "position", inital_pos, 0.5)
+	_noise_tween.tween_property(noise_sprite, "scale", initial_scale, 0.5)
+	await _noise_tween.finished
 
 
 # Called when the node enters the scene tree for the first time.
@@ -29,11 +52,6 @@ func _ready() -> void:
 	if _opened:
 		closed_node.visible = false
 		closed_ui.visible = false
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 
 func _on_dial_segment_changed(new_segment: int, direction: Dial.Direction) -> void:

@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://cpy0induuty34" path="res://scenes/levels/safe_screen/safe_screen.gd" id="1_pphw4"]
 [ext_resource type="Texture2D" uid="uid://cs8tc4hh1am6n" path="res://assets/safe_screen/dial.png" id="2_iwkmf"]
 [ext_resource type="Script" uid="uid://b11x4s0b54tej" path="res://scenes/levels/safe_screen/dial.gd" id="3_rmdgw"]
+[ext_resource type="Texture2D" uid="uid://f6gixthqn7eg" path="res://assets/safe_screen/noise.png" id="4_1xugm"]
+[ext_resource type="PackedScene" uid="uid://i0bukkc2hr03" path="res://scenes/manual_ui/manual_ui.tscn" id="5_i4eq5"]
 
 [node name="SafeScreen" type="Node2D" unique_id=946241390]
 script = ExtResource("1_pphw4")
@@ -76,6 +78,12 @@ script = ExtResource("3_rmdgw")
 position = Vector2(700, 40)
 polygon = PackedVector2Array(-8, -8, 8, -8, 0, 16)
 
+[node name="NoiseSprite" type="Sprite2D" parent="Closed" unique_id=1939618265]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(871, 64)
+texture = ExtResource("4_1xugm")
+
 [node name="OpenUI" type="CanvasLayer" parent="." unique_id=1537033788]
 unique_name_in_owner = true
 layer = -10
@@ -103,6 +111,8 @@ theme_override_constants/margin_top = 10
 [node name="ReturnButton" type="Button" parent="AlwaysUI/MarginContainer" unique_id=768354885]
 layout_mode = 2
 text = "Go Back"
+
+[node name="ManualLayer" parent="." unique_id=1473284828 instance=ExtResource("5_i4eq5")]
 
 [connection signal="safe_cracked" from="." to="." method="_on_safe_cracked"]
 [connection signal="pressed" from="Closed/ClosedUI/CodeContainer/VBoxContainer/ResetButton" to="." method="_on_reset_button_pressed"]
