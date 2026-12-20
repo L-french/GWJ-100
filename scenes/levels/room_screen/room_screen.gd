@@ -41,4 +41,5 @@ func _on_safe_selected(safe_num: int) -> void:
 
 
 func _on_rope_button_pressed() -> void:
+	RunData.state.run_won = true
 	SceneChanger.change_scene_to_file("uid://dmaemjxmrhg48")
