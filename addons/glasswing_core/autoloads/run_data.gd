@@ -30,12 +30,12 @@ class SafeLayout extends Resource:
 		var needs_lowtier_note: Array[SafeDefinition] = []
 
 		var hint_safe_1 = SafeDefinition.random_tier3(get_numbers(layout.safes))
-		hint_safe_1.note = "The first digit in the secret safe's code is %d." % goal_safe.code.x
+		hint_safe_1.note = "The first digit in the secret safe's code is %d." % goal_safe.code[0]
 		layout.safes.append(hint_safe_1)
 		needs_lowtier_note.append(hint_safe_1)
 
 		var hint_safe_2 = SafeDefinition.random_tier3(get_numbers(layout.safes))
-		hint_safe_2.note = "The second digit in the secret safe's code is %d." % goal_safe.code.y
+		hint_safe_2.note = "The second digit in the secret safe's code is %d." % goal_safe.code[1]
 		layout.safes.append(hint_safe_2)
 		needs_lowtier_note.append(hint_safe_2)
 
@@ -48,9 +48,9 @@ class SafeLayout extends Resource:
 			var note_safe = SafeDefinition.random_tier1_or_2(get_numbers(layout.safes))
 			note_safe.note = "The code to safe %02d is %d-%d-%d" % [
 				safe.number,
-				safe.code.x,
-				safe.code.y,
-				safe.code.z,
+				safe.code[0],
+				safe.code[1],
+				safe.code[2],
 			]
 			layout.safes.append(note_safe)
 
@@ -82,7 +82,7 @@ class SafeDefinition extends Resource:
 	}
 
 	var tier: Tier
-	var code: Vector3i
+	var code: Array[int]
 	var number: int
 	var treasure := 0
 	var note := ""
@@ -90,7 +90,7 @@ class SafeDefinition extends Resource:
 	var is_opened := false
 
 
-	static func create(tier: Tier, code: Vector3i, number: int) -> SafeDefinition:
+	static func create(tier: Tier, code: Array[int], number: int) -> SafeDefinition:
 		var instance = SafeDefinition.new()
 		instance.tier = tier
 		instance.code = code
@@ -107,7 +107,8 @@ class SafeDefinition extends Resource:
 				return not used_numbers.has(x),
 		)
 
-		return create(Tier.THREE, Vector3i(x, y, z), num_range.pick_random())
+		var code: Array[int] = [x, y, z]
+		return create(Tier.THREE, code, num_range.pick_random())
 
 
 	static func random_tier2(used_numbers: Array[int] = []) -> SafeDefinition:
@@ -119,7 +120,8 @@ class SafeDefinition extends Resource:
 				return not used_numbers.has(x),
 		)
 
-		return create(Tier.TWO, Vector3i(x, y, z), num_range.pick_random())
+		var code: Array[int] = [x, y, z]
+		return create(Tier.TWO, code, num_range.pick_random())
 
 
 	static func random_tier1(used_numbers: Array[int] = []) -> SafeDefinition:
@@ -132,7 +134,8 @@ class SafeDefinition extends Resource:
 		var y: int = number / 10
 		var z: int = number % 10
 
-		return create(Tier.ONE, Vector3i(x, y, z), number)
+		var code: Array[int] = [x, y, z]
+		return create(Tier.ONE, code, number)
 
 
 	static func random_tier1_or_2(used_numbers: Array[int] = []) -> SafeDefinition:
@@ -145,7 +148,7 @@ class SafeDefinition extends Resource:
 	func print_debug_info() -> void:
 		print("Safe %02d:" % number)
 		print("--------")
-		print("Code:     %d%d%d" % [code.x, code.y, code.z])
+		print("Code:     %d%d%d" % [code[0], code[1], code[2]])
 		print("Is goal?  %s" % is_goal)
 		print("Treasure: %d" % treasure)
 		print("Note: \n%s" % note)
