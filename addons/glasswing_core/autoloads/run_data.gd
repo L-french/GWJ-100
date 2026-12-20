@@ -29,6 +29,7 @@ class SafeLayout extends Resource:
 		var goal_safe = SafeDefinition.random_tier3()
 		goal_safe.is_goal = true
 		goal_safe.note = "Success! You're free to leave."
+		goal_safe.treasure += 150
 		layout.safes.append(goal_safe)
 
 		var needs_lowtier_note: Array[SafeDefinition] = []
@@ -99,6 +100,14 @@ class SafeDefinition extends Resource:
 		instance.tier = tier
 		instance.code = code
 		instance.number = number
+
+		match tier:
+			Tier.ONE:
+				instance.treasure = randi_range(20, 50)
+			Tier.TWO:
+				instance.treasure = randi_range(60, 80)
+			Tier.THREE:
+				instance.treasure = randi_range(100, 150)
 		return instance
 
 

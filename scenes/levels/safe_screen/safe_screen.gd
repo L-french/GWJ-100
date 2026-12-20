@@ -15,11 +15,7 @@ const number_lines: Array[Array] = [
 	[0, 1, 2, 3, 5], # 9
 ]
 
-@onready var logos: Array[TextureRect] = [
-	%EverStashLogo,
-	%SmithsonsLogo,
-	%LoktLogo,
-]
+@onready var logos: Array[TextureRect] = [%EverStashLogo, %SmithsonsLogo, %LoktLogo]
 
 @onready var number_label: Label = %NumberLabel
 @onready var number_display: Control = %NumberDisplay
@@ -76,9 +72,14 @@ func _ready() -> void:
 		number_label.text = "#%02d" % def.number
 		note_label.text = def.note
 		_opened = def.is_opened
-		
+
 		for i in range(logos.size()):
 			logos[i].visible = i == int(def.tier)
+
+		if RunData.state.last_safe.treasure == 0:
+			%TreasureButton.visible = false
+		if RunData.state.last_safe.note == "":
+			%NoteButton.visible = false
 
 	if _opened:
 		closed_node.visible = false
@@ -165,3 +166,15 @@ func _on_safe_cracked() -> void:
 
 func _on_return_button_pressed() -> void:
 	SceneChanger.change_scene_to_file("uid://b7u1eu6resxxw")
+
+
+func _on_treasure_button_pressed() -> void:
+	if RunData.state.last_safe:
+		RunData.state.score += RunData.state.last_safe.treasure
+		RunData.state.last_safe.treasure = 0
+	AudioBus.treasure_player.play()
+	%TreasureButton.queue_free()
+
+
+func _on_note_button_pressed() -> void:
+	%NoteBackground.visible = not %NoteBackground.visible

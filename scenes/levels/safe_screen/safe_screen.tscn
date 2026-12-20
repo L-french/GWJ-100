@@ -563,13 +563,6 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("15_aeyed")
 
-[node name="Treasure" type="TextureRect" parent="OpenUI" unique_id=12683110]
-offset_left = 224.0
-offset_top = 377.0
-offset_right = 369.0
-offset_bottom = 468.0
-texture = ExtResource("16_rcwy8")
-
 [node name="Document" type="TextureRect" parent="OpenUI" unique_id=804411681]
 offset_left = 510.0
 offset_top = 286.0
@@ -577,14 +570,21 @@ offset_right = 730.0
 offset_bottom = 434.0
 texture = ExtResource("17_tbg2p")
 
-[node name="InSafeNote" type="TextureRect" parent="OpenUI" unique_id=1361434646]
-offset_left = 579.0
-offset_top = 429.0
-offset_right = 709.0
-offset_bottom = 469.0
-texture = ExtResource("18_e78y7")
+[node name="TreasureButton" type="Button" parent="OpenUI" unique_id=456659243]
+unique_name_in_owner = true
+offset_left = 249.0
+offset_top = 376.0
+offset_right = 402.0
+offset_bottom = 475.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Click Me!"
+icon = ExtResource("16_rcwy8")
+flat = true
+icon_alignment = 1
 
 [node name="NoteBackground" type="TextureRect" parent="OpenUI" unique_id=1494103955]
+unique_name_in_owner = true
+visible = false
 offset_left = 116.0
 offset_top = 58.0
 offset_right = 463.0
@@ -602,6 +602,18 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="NoteButton" type="Button" parent="OpenUI" unique_id=105665223]
+unique_name_in_owner = true
+offset_left = 536.0
+offset_top = 399.0
+offset_right = 689.0
+offset_bottom = 498.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Click Me!"
+icon = ExtResource("18_e78y7")
+flat = true
+icon_alignment = 1
 
 [node name="AlwaysUI" type="CanvasLayer" parent="." unique_id=844006878]
 unique_name_in_owner = true
@@ -624,4 +636,6 @@ text = "Go Back"
 [connection signal="safe_cracked" from="." to="." method="_on_safe_cracked"]
 [connection signal="pressed" from="Closed/ClosedUI/CodeContainer/VBoxContainer/ResetButton" to="." method="_on_reset_button_pressed"]
 [connection signal="segment_changed" from="Closed/DialBackground/Dial" to="." method="_on_dial_segment_changed"]
+[connection signal="pressed" from="OpenUI/TreasureButton" to="." method="_on_treasure_button_pressed"]
+[connection signal="pressed" from="OpenUI/NoteButton" to="." method="_on_note_button_pressed"]
 [connection signal="pressed" from="AlwaysUI/MarginContainer/ReturnButton" to="." method="_on_return_button_pressed"]
