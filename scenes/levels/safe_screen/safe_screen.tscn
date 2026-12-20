@@ -16,6 +16,11 @@
 [ext_resource type="Texture2D" uid="uid://dhqev8rqfmlpd" path="res://assets/safe_screen/dial_up_arrow.png" id="12_oxcjv"]
 [ext_resource type="Texture2D" uid="uid://basiijmdokpga" path="res://assets/safe_screen/dial_select_arrow.png" id="13_tl7qt"]
 [ext_resource type="PackedScene" uid="uid://dyf3qh5vp8fhp" path="res://scenes/clock/clock.tscn" id="15_6ace7"]
+[ext_resource type="Texture2D" uid="uid://dpgbj8877mku" path="res://assets/safe_screen/open_safe_background.png" id="15_aeyed"]
+[ext_resource type="Texture2D" uid="uid://b5w5suj0o25bg" path="res://assets/popups/note.png" id="15_masl8"]
+[ext_resource type="Texture2D" uid="uid://sj6r2oarr3tt" path="res://assets/safe_screen/safe_gold_bars.png" id="16_rcwy8"]
+[ext_resource type="Texture2D" uid="uid://d2elnkwswajs3" path="res://assets/safe_screen/safe_document.png" id="17_tbg2p"]
+[ext_resource type="Texture2D" uid="uid://mrcafrggtgo4" path="res://assets/safe_screen/safe_note.png" id="18_e78y7"]
 
 [node name="SafeScreen" type="Node2D" unique_id=946241390]
 script = ExtResource("1_pphw4")
@@ -520,12 +525,47 @@ texture = ExtResource("4_1xugm")
 unique_name_in_owner = true
 layer = -10
 
-[node name="NoteLabel" type="Label" parent="OpenUI" unique_id=182915928]
+[node name="Background" type="TextureRect" parent="OpenUI" unique_id=648568565]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("15_aeyed")
+
+[node name="Treasure" type="TextureRect" parent="OpenUI" unique_id=12683110]
+offset_left = 224.0
+offset_top = 377.0
+offset_right = 369.0
+offset_bottom = 468.0
+texture = ExtResource("16_rcwy8")
+
+[node name="Document" type="TextureRect" parent="OpenUI" unique_id=804411681]
+offset_left = 510.0
+offset_top = 286.0
+offset_right = 730.0
+offset_bottom = 434.0
+texture = ExtResource("17_tbg2p")
+
+[node name="InSafeNote" type="TextureRect" parent="OpenUI" unique_id=1361434646]
+offset_left = 579.0
+offset_top = 429.0
+offset_right = 709.0
+offset_bottom = 469.0
+texture = ExtResource("18_e78y7")
+
+[node name="NoteBackground" type="TextureRect" parent="OpenUI" unique_id=1494103955]
+offset_left = 116.0
+offset_top = 58.0
+offset_right = 463.0
+offset_bottom = 501.0
+texture = ExtResource("15_masl8")
+
+[node name="NoteLabel" type="Label" parent="OpenUI/NoteBackground" unique_id=182915928]
 unique_name_in_owner = true
-offset_left = 217.0
-offset_top = 49.0
-offset_right = 595.0
-offset_bottom = 483.0
+layout_mode = 0
+offset_left = 7.0
+offset_top = 15.0
+offset_right = 330.0
+offset_bottom = 421.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 vertical_alignment = 1
 autowrap_mode = 3

@@ -15,22 +15,21 @@ func _ready() -> void:
 	%SafeButton.queue_free()
 	%RopeButton.visible = RunData.state.is_escape_possible
 
+	var def_index: int = 0
 	for def in RunData.state.layout.safes:
 		var callback := func() -> void:
 			safe_selected.emit(def.number)
-		var button: Button = safe_button.instantiate()
-		button.text = "%02d" % def.number
-		if def.is_opened:
-			button.text += " (open)"
-		match def.tier:
-			RunData.SafeDefinition.Tier.ONE:
-				button.self_modulate = Color.GREEN
-			RunData.SafeDefinition.Tier.TWO:
-				button.self_modulate = Color.BLUE
-			RunData.SafeDefinition.Tier.THREE:
-				button.self_modulate = Color.RED
-		button.pressed.connect(callback)
+		var button: SafeButton = safe_button.instantiate()
 		safe_container.add_child(button)
+		
+		while not button.is_node_ready():
+			await button.ready
+		
+		button.label_text = "%02d" % def.number
+		button.open = def.is_opened
+		button.z_index = 4 - floori(def_index / 5.0)
+		def_index += 1
+		button.pressed.connect(callback)
 
 
 func _on_safe_selected(safe_num: int) -> void:

@@ -2,26 +2,34 @@
 
 [ext_resource type="Script" uid="uid://cqcche737v5eh" path="res://scenes/levels/room_screen/room_screen.gd" id="1_dbcl7"]
 [ext_resource type="PackedScene" uid="uid://cxrc4eno5xeis" path="res://scenes/levels/room_screen/safe_button.tscn" id="1_u2qga"]
+[ext_resource type="Texture2D" uid="uid://dsxqtmokq6be7" path="res://assets/room_screen/room.png" id="2_ne88u"]
 [ext_resource type="PackedScene" uid="uid://i0bukkc2hr03" path="res://scenes/manual_ui/manual_ui.tscn" id="3_m4oo5"]
 [ext_resource type="PackedScene" uid="uid://dyf3qh5vp8fhp" path="res://scenes/clock/clock.tscn" id="4_bb8ei"]
 
 [node name="RoomScreen" type="Node2D" unique_id=729203804]
 script = ExtResource("1_dbcl7")
 
+[node name="Background" type="TextureRect" parent="." unique_id=1202340205]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_ne88u")
+
 [node name="RopeButton" type="Button" parent="." unique_id=933858555]
 unique_name_in_owner = true
-offset_left = 786.0
-offset_top = 20.0
-offset_right = 932.0
-offset_bottom = 458.0
+offset_left = 137.0
+offset_top = 3.0
+offset_right = 283.0
+offset_bottom = 491.0
 text = "Click to Escape"
 
 [node name="SafeContainer" type="GridContainer" parent="." unique_id=854072361]
 unique_name_in_owner = true
-offset_left = 133.0
-offset_top = 62.0
-offset_right = 689.0
-offset_bottom = 507.0
+offset_left = 381.0
+offset_top = 114.0
+offset_right = 800.0
+offset_bottom = 393.0
+theme_override_constants/h_separation = 1
+theme_override_constants/v_separation = 1
 columns = 5
 
 [node name="SafeButton" parent="SafeContainer" unique_id=432476385 instance=ExtResource("1_u2qga")]
