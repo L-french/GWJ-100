@@ -2,20 +2,34 @@ extends Node2D
 
 signal safe_cracked()
 
+const number_lines: Array[Array] = [
+	[0, 1, 2, 4, 5, 6],		# 0
+	[2, 5],					# 1
+	[0, 2, 3, 4, 6],		# 2
+	[0, 2, 3, 5, 6],		# 3
+	[1, 2, 3, 5],			# 4
+	[0, 1, 3, 5, 6],		# 5
+	[0, 1, 3, 4, 5, 6],		# 6
+	[0, 2, 5],				# 7
+	[0, 1, 2, 3, 4, 5, 6],	# 8
+	[0, 1, 2, 3, 5],		# 9
+]
+
 @onready var number_label: Label = %NumberLabel
-@onready var code_label: Label = %CodeLabel
+@onready var number_display: Control = %NumberDisplay
 @onready var note_label: Label = %NoteLabel
-@onready var reset_button: Button = %ResetButton
+@onready var reset_button: TextureButton = %ResetButton
 @onready var closed_node: Node2D = %Closed
 @onready var closed_ui: CanvasLayer = %ClosedUI
+@onready var dial: Dial = %Dial
 
 @onready var noise_sprite: Sprite2D = %NoiseSprite
 var _noise_tween: Tween
 
-@export var target_code: Vector3i
+@export var target_code: Array[int]
 
-var current_code := Vector3i.ZERO
-var code_position := 0
+var current_code: Array[int]
+var _last_direction: Dial.Direction = Dial.Direction.NONE
 
 var _opened := false
 var _click_positions: Array[int] = []
@@ -36,10 +50,10 @@ func animate_click() -> void:
 	noise_sprite.self_modulate.a = 1.0
 	var inital_pos := noise_sprite.position
 	var initial_scale := noise_sprite.scale
-
+	
 	noise_sprite.position += Vector2(10, -10)
 	noise_sprite.scale = Vector2(initial_scale.x * 1.1, initial_scale.y * 1.1)
-
+	
 	_noise_tween.tween_property(noise_sprite, "self_modulate:a", 0.0, 0.5)
 	_noise_tween.tween_property(noise_sprite, "position", inital_pos, 0.5)
 	_noise_tween.tween_property(noise_sprite, "scale", initial_scale, 0.5)
@@ -54,55 +68,47 @@ func _ready() -> void:
 		number_label.text = "#%02d" % def.number
 		note_label.text = def.note
 		_opened = def.is_opened
-
+	
 	if _opened:
 		closed_node.visible = false
 		closed_ui.visible = false
 
 
 func _on_dial_segment_changed(new_segment: int, direction: Dial.Direction) -> void:
-	# Update which part of the code is being entered:
-	match code_position:
-		0:
-			if current_code.x > 0 and direction == Dial.Direction.CCW:
-				code_position = 1
-		1:
-			if current_code.y > 0 and direction == Dial.Direction.CW:
-				code_position = 2
-
-	# Change the relevant portion of the code
-	match code_position:
-		0:
-			if direction == Dial.Direction.CW:
-				current_code.x = new_segment
-		1:
-			if direction == Dial.Direction.CCW:
-				current_code.y = new_segment
-		2:
-			if direction == Dial.Direction.CW:
-				current_code.z = new_segment
-
+	if direction >= 0 and direction != _last_direction:
+		if current_code.size() == 3:
+			current_code.pop_front()
+		current_code.push_back(new_segment)
+	else:
+		if current_code.is_empty():
+			current_code.push_back(0)
+		current_code[current_code.size() - 1] = new_segment
+	
+	_last_direction = direction
 	update_label(current_code)
+	
 	refresh_click_positions()
 	if _click_positions.has(new_segment):
 		animate_click()
-
+	
 	if current_code == target_code:
 		safe_cracked.emit()
 
 
 func refresh_click_positions() -> void:
 	_click_positions.clear()
-	var target: int
-	match code_position:
-		0:
-			target = target_code.x
-		1:
-			target = target_code.y
-		_:
-			target = target_code.z
-
-	match target:
+	
+	var matching: Array[int]
+	for i in range(3):
+		var current_num: int = 0
+		if current_code.size() > i:
+			current_num = current_code[i]
+		if target_code[matching.size()] == current_num:
+			matching.push_back(current_num)
+		else:
+			matching.clear()
+	
+	match target_code[matching.size()]:
 		1:
 			_click_positions = [1]
 		2:
@@ -117,17 +123,21 @@ func refresh_click_positions() -> void:
 			_click_positions = [1, 2, 3, 4, 5, 6]
 
 
-func update_label(value: Vector3i) -> void:
-	var x: String = "#" if value.x == 0 else "%d" % value.x
-	var y: String = "#" if value.y == 0 else "%d" % value.y
-	var z: String = "#" if value.z == 0 else "%d" % value.z
-
-	code_label.text = "%s-%s-%s" % [x, y, z]
+func update_label(values: Array[int]) -> void:
+	for i in range(3):
+		var v: int = 0
+		if values.size() > i:
+			v = values[i]
+		var num: Control = number_display.get_child(i)
+		for l in range(7):
+			var line: TextureRect = num.get_child(l)
+			line.visible = number_lines[v].has(l)
 
 
 func _on_reset_button_pressed() -> void:
-	current_code = Vector3i.ZERO
-	code_position = 0
+	dial.rotation = deg_to_rad(-10.0)
+	_last_direction = Dial.Direction.NONE
+	current_code = []
 	update_label(current_code)
 
 
@@ -135,12 +145,12 @@ func _on_safe_cracked() -> void:
 	print("Opened!")
 	closed_node.visible = false
 	closed_ui.visible = false
-
+	
 	# TODO: We probably want an easier way of getting a safe of a particular number
 	for safe in RunData.state.layout.safes:
 		if safe.number == RunData.state.last_safe.number:
 			safe.is_opened = true
-
+	
 	if RunData.state.last_safe.is_goal:
 		RunData.state.is_escape_possible = true
 

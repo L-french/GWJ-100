@@ -1,11 +1,12 @@
 class_name Dial extends Node2D
 
 enum Direction {
+	NONE = -1,
 	CW,
 	CCW,
 }
 
-@export var segment_count := 6
+@export var segment_count := 10
 @export var segment_offset_degrees := 0.0
 
 signal angle_changed(new_angle: float)
@@ -18,22 +19,33 @@ var current_segment: int
 
 
 func _ready() -> void:
-	_recalculate_segment(false)
+	_recalculate_segment(_start_angle, _start_angle, false)
 
 
-func _recalculate_segment(notify := true) -> void:
-	var normalized_rotation: float = (
-		fmod(rotation_degrees, 360)
-		if rotation_degrees >= 0
-		else 360 + fmod(rotation_degrees, 360)
-	)
-	var segment: int = segment_count - floor(
-		(normalized_rotation + segment_offset_degrees) / 360 * segment_count
-	)
-
-	if segment != current_segment and notify:
-		segment_changed.emit(segment, get_direction(current_segment, segment))
-
+func _recalculate_segment(last_angle: float, new_angle: float, notify := true) -> void:
+	var dir: Direction = Direction.CW if last_angle > new_angle else Direction.CCW
+	last_angle = fposmod(last_angle, TAU)
+	new_angle = fposmod(new_angle, TAU)
+	var crossed_start: bool = last_angle < new_angle if dir == Direction.CW else last_angle > new_angle
+	
+	var passed_ticks: Array[int]
+	for i in range(segment_count):
+		var tick_angle: float = TAU / segment_count * i + deg_to_rad(segment_offset_degrees)
+		var within_range: bool = tick_angle >= min(last_angle, new_angle) and tick_angle <= max(last_angle, new_angle)
+		if crossed_start: within_range = not within_range
+		if within_range:
+			passed_ticks.push_back((segment_count - i) % 10)
+	
+	var segment: int = current_segment
+	if not passed_ticks.is_empty():
+		if dir == Direction.CW:
+			segment = passed_ticks.front()
+		else:
+			segment = passed_ticks.back()
+		
+		if segment != current_segment and notify:
+			segment_changed.emit(segment, dir)
+	
 	current_segment = segment
 
 
@@ -46,16 +58,6 @@ func _input(event: InputEvent) -> void:
 	elif _dragging and (event is InputEventMouseMotion or event is InputEventScreenDrag):
 		var old_angle := rotation
 		look_at(to_global(get_local_mouse_position().rotated(-1 * _start_angle)))
-		_recalculate_segment()
+		_recalculate_segment(old_angle, rotation)
 		if old_angle != rotation:
 			angle_changed.emit(rotation)
-
-
-func get_direction(old_segment: int, new_segment: int) -> Direction:
-	var cw_distance = posmod(new_segment - old_segment, segment_count)
-	var ccw_distance = segment_count - cw_distance
-
-	if cw_distance < ccw_distance:
-		return Direction.CW
-	else:
-		return Direction.CCW
