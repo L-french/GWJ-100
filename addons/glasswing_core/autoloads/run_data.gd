@@ -5,6 +5,7 @@ var state := RunState.new()
 
 func new_run():
 	state = RunState.new()
+	state.clock_start = Time.get_ticks_msec()
 
 
 class RunState extends Resource:
@@ -15,6 +16,7 @@ class RunState extends Resource:
 	var last_manual_page := 0
 	var score := 0
 	var run_won := false
+	var clock_start: int
 
 
 class SafeLayout extends Resource:

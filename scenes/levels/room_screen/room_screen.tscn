@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cqcche737v5eh" path="res://scenes/levels/room_screen/room_screen.gd" id="1_dbcl7"]
 [ext_resource type="PackedScene" uid="uid://cxrc4eno5xeis" path="res://scenes/levels/room_screen/safe_button.tscn" id="1_u2qga"]
 [ext_resource type="PackedScene" uid="uid://i0bukkc2hr03" path="res://scenes/manual_ui/manual_ui.tscn" id="3_m4oo5"]
+[ext_resource type="PackedScene" uid="uid://dyf3qh5vp8fhp" path="res://scenes/clock/clock.tscn" id="4_bb8ei"]
 
 [node name="RoomScreen" type="Node2D" unique_id=729203804]
 script = ExtResource("1_dbcl7")
@@ -28,6 +29,10 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="ManualLayer" parent="." unique_id=1473284828 instance=ExtResource("3_m4oo5")]
+
+[node name="ClockLayer" type="CanvasLayer" parent="." unique_id=1481154151]
+
+[node name="Clock" parent="ClockLayer" unique_id=444583303 instance=ExtResource("4_bb8ei")]
 
 [connection signal="safe_selected" from="." to="." method="_on_safe_selected"]
 [connection signal="pressed" from="RopeButton" to="." method="_on_rope_button_pressed"]

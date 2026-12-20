@@ -15,6 +15,7 @@
 [ext_resource type="FontFile" uid="uid://i7s13atoi05e" path="res://assets/font/cortado-12-bold-r2.ttf" id="11_oxcjv"]
 [ext_resource type="Texture2D" uid="uid://dhqev8rqfmlpd" path="res://assets/safe_screen/dial_up_arrow.png" id="12_oxcjv"]
 [ext_resource type="Texture2D" uid="uid://basiijmdokpga" path="res://assets/safe_screen/dial_select_arrow.png" id="13_tl7qt"]
+[ext_resource type="PackedScene" uid="uid://dyf3qh5vp8fhp" path="res://scenes/clock/clock.tscn" id="15_6ace7"]
 
 [node name="SafeScreen" type="Node2D" unique_id=946241390]
 script = ExtResource("1_pphw4")
@@ -542,6 +543,8 @@ theme_override_constants/margin_top = 10
 [node name="ReturnButton" type="Button" parent="AlwaysUI/MarginContainer" unique_id=768354885]
 layout_mode = 2
 text = "Go Back"
+
+[node name="Clock" parent="AlwaysUI" unique_id=444583303 instance=ExtResource("15_6ace7")]
 
 [node name="ManualLayer" parent="." unique_id=1473284828 instance=ExtResource("5_i4eq5")]
 
