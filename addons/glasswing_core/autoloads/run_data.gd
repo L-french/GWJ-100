@@ -13,6 +13,8 @@ class RunState extends Resource:
 	var is_escape_possible := false
 	var last_safe: SafeDefinition
 	var last_manual_page := 0
+	var score := 0
+	var run_won := false
 
 
 class SafeLayout extends Resource:

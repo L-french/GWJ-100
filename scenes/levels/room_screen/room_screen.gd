@@ -41,4 +41,4 @@ func _on_safe_selected(safe_num: int) -> void:
 
 
 func _on_rope_button_pressed() -> void:
-	pass # Replace with function body.
+	SceneChanger.change_scene_to_file("uid://dmaemjxmrhg48")

@@ -10,7 +10,7 @@ signal closed()
 
 func show() -> void:
 	visible = true
-	window_mode_button.grab_focus(true)
+	# window_mode_button.grab_focus(true)
 
 
 # Called when the node enters the scene tree for the first time.
