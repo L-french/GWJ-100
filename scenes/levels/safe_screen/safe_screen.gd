@@ -98,32 +98,25 @@ func _on_dial_segment_changed(new_segment: int, direction: Dial.Direction) -> vo
 func refresh_click_positions() -> void:
 	_click_positions.clear()
 
-	var matching: Array[int]
-	for i in range(3):
-		var current_num: int
-		if current_code.size() > i:
-			current_num = current_code[i]
-		else:
-			break
-		if target_code[matching.size()] == current_num:
-			matching.push_back(current_num)
-		else:
-			matching.clear()
+	var target_index := 0
+	if current_code.size() > 1 and current_code[0] == target_code[0]:
+		target_index = 1
+	if current_code.size() > 2 and current_code[1] == target_code[1]:
+		target_index = 2
 
-	if matching.size() < target_code.size():
-		match target_code[matching.size()]:
-			1:
-				_click_positions = [1]
-			2:
-				_click_positions = [1, 4]
-			3:
-				_click_positions = [1, 3, 5]
-			4:
-				_click_positions = [2, 3, 5, 6]
-			5:
-				_click_positions = [1, 2, 3, 4, 5]
-			6:
-				_click_positions = [1, 2, 3, 4, 5, 6]
+	match target_code[target_index]:
+		1:
+			_click_positions = [1]
+		2:
+			_click_positions = [1, 4]
+		3:
+			_click_positions = [1, 3, 5]
+		4:
+			_click_positions = [2, 3, 5, 6]
+		5:
+			_click_positions = [1, 2, 3, 4, 5]
+		6:
+			_click_positions = [1, 2, 3, 4, 5, 6]
 
 
 func update_label(values: Array[int]) -> void:
