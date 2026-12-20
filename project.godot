@@ -24,12 +24,10 @@ buses/default_bus_layout="uid://ee3h7apxbwj7"
 [autoload]
 
 SceneChanger="*uid://cg3w4hg2t3hl7"
-MusicPlayer="*uid://c6bd4qhe6u6xd"
 PopupMenus="*uid://bclix23wmat8a"
 RunData="*uid://wh657cwtv5l6"
 PersistentData="*uid://dbhu0dxwqvq1x"
 SceneConstructors="*uid://j23rx468ux4h"
-InputSwitcher="*uid://dlxuctbbx6j76"
 AudioBus="*uid://bpgar5bfn2ofb"
 
 [debug]
@@ -44,7 +42,7 @@ window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/glasswing_audio/plugin.cfg", "res://addons/glasswing_core/plugin.cfg", "res://addons/glasswing_input/plugin.cfg", "res://addons/glasswing_menus/plugin.cfg", "res://addons/glasswing_scene_changer/plugin.cfg")
+enabled=PackedStringArray("res://addons/glasswing_core/plugin.cfg", "res://addons/glasswing_menus/plugin.cfg", "res://addons/glasswing_scene_changer/plugin.cfg")
 
 [file_customization]
 

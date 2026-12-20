@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://pwost85hkt2l" path="res://scenes/audio_bus/audio_bus.gd" id="1_r2h1d"]
 [ext_resource type="AudioStream" uid="uid://c5wr6pnjwf447" path="res://assets/audio/sfx_405_pound.wav" id="3_wkc1u"]
 [ext_resource type="AudioStream" uid="uid://cgxm6och3xvgi" path="res://assets/audio/sfx_304_treasure.wav" id="4_iogyg"]
+[ext_resource type="PackedScene" uid="uid://dkb820gv2n1eh" path="res://addons/glasswing_audio/music_stream.tscn" id="5_cxvwr"]
 
 [node name="AudioBus" type="Node2D" unique_id=2030733736]
 script = ExtResource("1_r2h1d")
@@ -20,3 +21,5 @@ stream = ExtResource("3_wkc1u")
 [node name="TreasurePlayer" type="AudioStreamPlayer2D" parent="." unique_id=1698528383]
 unique_name_in_owner = true
 stream = ExtResource("4_iogyg")
+
+[node name="MusicPlayer" parent="." unique_id=1903228757 instance=ExtResource("5_cxvwr")]
