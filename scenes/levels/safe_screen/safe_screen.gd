@@ -137,7 +137,8 @@ func update_label(values: Array[int]) -> void:
 
 
 func _on_reset_button_pressed() -> void:
-	dial.rotation = deg_to_rad(-10.0)
+	dial.rotation = 0.0
+	dial.current_segment = 0
 	_last_direction = Dial.Direction.NONE
 	current_code = []
 	update_label(current_code)

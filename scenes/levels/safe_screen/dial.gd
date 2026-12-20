@@ -15,7 +15,7 @@ signal segment_changed(new_segment: int, direction: Direction)
 var _dragging := false
 var _start_angle := 0.0
 
-var current_segment: int
+var current_segment: int = 0
 
 
 func _ready() -> void:
