@@ -12,7 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://jeyjjqhkllg" path="res://assets/safe_screen/reset_button.png" id="6_tl7qt"]
 [ext_resource type="Texture2D" uid="uid://d1qu8c4b3gxpe" path="res://assets/safe_screen/reset_button_pressed.png" id="7_6ace7"]
 [ext_resource type="Texture2D" uid="uid://c5nthf5jthrww" path="res://assets/safe_screen/dial_background.png" id="9_kfpa1"]
+[ext_resource type="Texture2D" uid="uid://bst3h32isbigk" path="res://assets/manual/everstash_logo.png" id="10_e78y7"]
+[ext_resource type="Texture2D" uid="uid://bgyepubxp0pkh" path="res://assets/manual/smithsons_logo.png" id="11_hw3uk"]
 [ext_resource type="FontFile" uid="uid://i7s13atoi05e" path="res://assets/font/cortado-12-bold-r2.ttf" id="11_oxcjv"]
+[ext_resource type="Texture2D" uid="uid://lh8duta3jbpm" path="res://assets/manual/lokt_logo.png" id="12_7gydx"]
 [ext_resource type="Texture2D" uid="uid://dhqev8rqfmlpd" path="res://assets/safe_screen/dial_up_arrow.png" id="12_oxcjv"]
 [ext_resource type="Texture2D" uid="uid://basiijmdokpga" path="res://assets/safe_screen/dial_select_arrow.png" id="13_tl7qt"]
 [ext_resource type="PackedScene" uid="uid://dyf3qh5vp8fhp" path="res://scenes/clock/clock.tscn" id="15_6ace7"]
@@ -310,6 +313,36 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("11_oxcjv")
 theme_override_font_sizes/font_size = 64
 text = "#00"
+
+[node name="EverStashLogo" type="TextureRect" parent="Closed/ClosedUI" unique_id=1486445956]
+unique_name_in_owner = true
+visible = false
+offset_left = 166.0
+offset_top = 458.0
+offset_right = 254.0
+offset_bottom = 482.0
+texture = ExtResource("10_e78y7")
+stretch_mode = 2
+
+[node name="SmithsonsLogo" type="TextureRect" parent="Closed/ClosedUI" unique_id=172169051]
+unique_name_in_owner = true
+visible = false
+offset_left = 170.0
+offset_top = 440.0
+offset_right = 246.0
+offset_bottom = 483.0
+texture = ExtResource("11_hw3uk")
+stretch_mode = 2
+
+[node name="LoktLogo" type="TextureRect" parent="Closed/ClosedUI" unique_id=1259925967]
+unique_name_in_owner = true
+visible = false
+offset_left = 165.0
+offset_top = 455.0
+offset_right = 210.0
+offset_bottom = 483.0
+texture = ExtResource("12_7gydx")
+stretch_mode = 2
 
 [node name="DialBackground" type="Sprite2D" parent="Closed" unique_id=456649112]
 position = Vector2(652, 308)

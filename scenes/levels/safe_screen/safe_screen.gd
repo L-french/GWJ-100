@@ -15,6 +15,12 @@ const number_lines: Array[Array] = [
 	[0, 1, 2, 3, 5], # 9
 ]
 
+@onready var logos: Array[TextureRect] = [
+	%EverStashLogo,
+	%SmithsonsLogo,
+	%LoktLogo,
+]
+
 @onready var number_label: Label = %NumberLabel
 @onready var number_display: Control = %NumberDisplay
 @onready var note_label: Label = %NoteLabel
@@ -68,6 +74,9 @@ func _ready() -> void:
 		number_label.text = "#%02d" % def.number
 		note_label.text = def.note
 		_opened = def.is_opened
+		
+		for i in range(logos.size()):
+			logos[i].visible = i == int(def.tier)
 
 	if _opened:
 		closed_node.visible = false
