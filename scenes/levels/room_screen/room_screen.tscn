@@ -8,6 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://f6gixthqn7eg" path="res://assets/safe_screen/noise.png" id="4_7apfn"]
 [ext_resource type="PackedScene" uid="uid://dyf3qh5vp8fhp" path="res://scenes/clock/clock.tscn" id="4_bb8ei"]
 [ext_resource type="Texture2D" uid="uid://d083v6p7q5yjq" path="res://assets/room_screen/speech_bubble.png" id="5_7apfn"]
+[ext_resource type="Script" uid="uid://cjgd45q0j7p3j" path="res://scenes/levels/room_screen/note_layer.gd" id="6_j15ky"]
+[ext_resource type="Texture2D" uid="uid://b5w5suj0o25bg" path="res://assets/popups/note.png" id="7_7apfn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j15ky"]
 
 [node name="RoomScreen" type="Node2D" unique_id=729203804]
 script = ExtResource("1_dbcl7")
@@ -68,5 +72,57 @@ layout_mode = 2
 
 [node name="Clock" parent="ClockLayer" unique_id=444583303 instance=ExtResource("4_bb8ei")]
 
+[node name="NoteLayer" type="CanvasLayer" parent="." unique_id=722305441]
+layer = 1000
+script = ExtResource("6_j15ky")
+
+[node name="ScreenBlocker" type="Panel" parent="NoteLayer" unique_id=1662735079]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartingNoteButton" type="Button" parent="NoteLayer" unique_id=1021937955]
+unique_name_in_owner = true
+offset_left = 87.0
+offset_top = 492.0
+offset_right = 434.0
+offset_bottom = 935.0
+offset_transform_enabled = true
+theme_type_variation = &"FlatButton"
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_j15ky")
+
+[node name="StartingNote" type="TextureRect" parent="NoteLayer/StartingNoteButton" unique_id=438981945]
+layout_mode = 0
+offset_right = 347.0
+offset_bottom = 443.0
+texture = ExtResource("7_7apfn")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="NoteLayer/StartingNoteButton/StartingNote" unique_id=420123868]
+custom_minimum_size = Vector2(282, 319)
+layout_mode = 0
+offset_left = 25.0
+offset_top = 36.0
+offset_right = 307.0
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "You must find all ten evidence files within various safes in the Midtown Bank vault.
+
+Your intrusion will not be revealed for about four minutes. You will fail if you take any longer than that.
+
+The revolution is riding on this mission, agent.
+Do not lose this fight."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
 [connection signal="safe_selected" from="." to="." method="_on_safe_selected"]
 [connection signal="pressed" from="RopeButton" to="." method="_on_rope_button_pressed"]
+[connection signal="gui_input" from="NoteLayer/ScreenBlocker" to="NoteLayer" method="_on_screen_blocker_gui_input"]
+[connection signal="mouse_entered" from="NoteLayer/StartingNoteButton" to="NoteLayer" method="_on_starting_note_button_mouse_entered"]
+[connection signal="mouse_exited" from="NoteLayer/StartingNoteButton" to="NoteLayer" method="_on_starting_note_button_mouse_exited"]
+[connection signal="pressed" from="NoteLayer/StartingNoteButton" to="NoteLayer" method="_on_starting_note_button_pressed"]

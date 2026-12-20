@@ -17,6 +17,7 @@ class RunState extends Resource:
 	var score := 0
 	var run_won := false
 	var clock_start: int
+	var starting_note_read: bool = false
 
 
 class SafeLayout extends Resource:
@@ -112,10 +113,10 @@ class SafeDefinition extends Resource:
 
 
 	static func random_tier3(used_numbers: Array[int] = [], sum := 10) -> SafeDefinition:
-		var x := randi_range(1, 6)
-		var y := randi_range(1, min(6, sum - 1 - x))
+		var x := randi_range(0, 9)
+		var y := randi_range(0, min(9, sum - x))
 		var z := sum - x - y
-		var num_range = range(1, 67).filter(
+		var num_range = range(0, 100).filter(
 			func(x):
 				return not used_numbers.has(x),
 		)
@@ -125,10 +126,10 @@ class SafeDefinition extends Resource:
 
 
 	static func random_tier2(used_numbers: Array[int] = []) -> SafeDefinition:
-		var x := randi_range(1, 6)
-		var y := randi_range(1, 6)
-		var z := randi_range(1, 6)
-		var num_range = range(1, 67).filter(
+		var x := randi_range(0, 9)
+		var y := randi_range(0, 9)
+		var z := randi_range(0, 9)
+		var num_range = range(0, 100).filter(
 			func(x):
 				return not used_numbers.has(x),
 		)
@@ -138,9 +139,9 @@ class SafeDefinition extends Resource:
 
 
 	static func random_tier1(used_numbers: Array[int] = []) -> SafeDefinition:
-		var num_range = range(11, 67).filter(
+		var num_range = range(0, 100).filter(
 			func(x):
-				return not used_numbers.has(x) and x % 10 >= 1 and x % 10 <= 6,
+				return not used_numbers.has(x),
 		)
 		var number = num_range.pick_random()
 		var x := 4

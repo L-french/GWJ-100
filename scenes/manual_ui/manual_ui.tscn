@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://d3bmm72225k87" path="res://assets/safe_screen/manual_right_button_disabled.png" id="10_peior"]
 [ext_resource type="FontFile" uid="uid://i7s13atoi05e" path="res://assets/font/cortado-12-bold-r2.ttf" id="11_wvmj0"]
 [ext_resource type="Texture2D" uid="uid://w3o6v1x041rx" path="res://assets/manual/manual_title.png" id="12_j1l6a"]
+[ext_resource type="FontFile" uid="uid://m1ra18i7gygt" path="res://assets/font/cortado-12-regular-r2.ttf" id="12_scgbr"]
 [ext_resource type="Texture2D" uid="uid://bst3h32isbigk" path="res://assets/manual/everstash_logo.png" id="13_hue7t"]
 [ext_resource type="Texture2D" uid="uid://bgyepubxp0pkh" path="res://assets/manual/smithsons_logo.png" id="14_scgbr"]
 [ext_resource type="Texture2D" uid="uid://lh8duta3jbpm" path="res://assets/manual/lokt_logo.png" id="15_peior"]
@@ -90,6 +91,7 @@ mouse_filter = 1
 mouse_behavior_recursive = 1
 
 [node name="Title" type="Control" parent="Manual/Pages" unique_id=683130405]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -113,12 +115,40 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="RichTextLabel2" type="RichTextLabel" parent="Manual/Pages/Title" unique_id=451099310]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 11.0
+offset_right = 245.0
+offset_bottom = 78.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("12_scgbr")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "Your journey to safe cracking starts here!"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Manual/Pages/Title" unique_id=829384895]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 88.0
+offset_right = 296.0
+offset_bottom = 145.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("12_scgbr")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "	Follow this guide to crack any safe! [font_size=8]Provided the safe brand is mentioned in this book.[/font_size]"
+scroll_active = false
+
 [node name="TextureRect" type="TextureRect" parent="Manual/Pages/Title" unique_id=1318779439]
 layout_mode = 0
-offset_left = 211.0
-offset_top = 29.0
-offset_right = 251.0
-offset_bottom = 101.0
+offset_left = 254.0
+offset_top = 9.0
+offset_right = 294.0
+offset_bottom = 81.0
 texture = ExtResource("12_j1l6a")
 
 [node name="EverStash" type="Control" parent="Manual/Pages" unique_id=1915228594]
@@ -140,8 +170,39 @@ offset_bottom = 28.0
 texture = ExtResource("13_hue7t")
 stretch_mode = 2
 
+[node name="RichTextLabel" type="RichTextLabel" parent="Manual/Pages/EverStash" unique_id=1065397912]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 38.0
+offset_right = 130.0
+offset_bottom = 135.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("12_scgbr")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "	First off is the easiest. EverStash safes are as crackable as they come. Perfect for beginners!
+
+	Follow these instructions whenever you see the EverStash logo on a safe."
+scroll_active = false
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Manual/Pages/EverStash" unique_id=2039826591]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 26.0
+offset_right = 298.0
+offset_bottom = 123.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("12_scgbr")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "1. The first digit is alway 4.
+
+2. The next two digits are the numbers on the safe in the upper left.
+
+It's that easy."
+scroll_active = false
+
 [node name="Smithsons" type="Control" parent="Manual/Pages" unique_id=1085598788]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -158,6 +219,33 @@ offset_right = 116.0
 offset_bottom = 28.0
 texture = ExtResource("14_scgbr")
 stretch_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Manual/Pages/Smithsons" unique_id=1409044337]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 54.0
+offset_right = 130.0
+offset_bottom = 135.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("12_scgbr")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "	Smithsons' take a few steps to crack, but they're not impossible.
+
+	If you see the gear mark of a Smithson, follow these instructions to crack it."
+scroll_active = false
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Manual/Pages/Smithsons" unique_id=567630062]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 31.0
+offset_right = 298.0
+offset_bottom = 112.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("12_scgbr")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+scroll_active = false
 
 [node name="Lokt" type="Control" parent="Manual/Pages" unique_id=486549618]
 visible = false
@@ -177,6 +265,36 @@ offset_right = 95.0
 offset_bottom = 34.0
 texture = ExtResource("15_peior")
 stretch_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Manual/Pages/Lokt" unique_id=1487868691]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 54.0
+offset_right = 130.0
+offset_bottom = 135.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("12_scgbr")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "	Illustrious Lokt and Co., world renowned for their safes, blah blah blah, terrible people.
+
+	They will hate me for this, but that's not new."
+scroll_active = false
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Manual/Pages/Lokt" unique_id=1199265143]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 31.0
+offset_right = 298.0
+offset_bottom = 121.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("12_scgbr")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "	These safes are impossible to crack without knowing at least part of the code.
+
+	The code always adds up to 10, so if you know two digits, you can find out the third."
+scroll_active = false
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1647275091]
 anchors_preset = 3
