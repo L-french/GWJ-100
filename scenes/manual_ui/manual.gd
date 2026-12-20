@@ -1,27 +1,28 @@
-class_name Manual extends PanelContainer
+class_name Manual extends Control
 
 var dragging := false
 var drag_initial_position := Vector2.ZERO
 
-var pages: Array[ManualPage] = [
-	load("res://data/01_intro_page.tres"),
-	load("res://data/02_tier_1.tres"),
-]
+var pages: Array[Control]
 var page_index := 0
 
-@onready var contents: RichTextLabel = %Contents
-@onready var left_button: Button = %LeftButton
-@onready var right_button: Button = %RightButton
+@onready var left_button: TextureButton = %LeftButton
+@onready var right_button: TextureButton = %RightButton
+@onready var pages_container: Control = %Pages
 
 
 func update_visuals() -> void:
-	contents.text = pages[page_index].contents
 	left_button.disabled = page_index == 0
 	right_button.disabled = page_index == pages.size() - 1
 	RunData.state.last_manual_page = page_index
+	for p in pages:
+		p.visible = p.get_index() == page_index
 
 
 func _ready() -> void:
+	for child in pages_container.get_children():
+		if child is Control:
+			pages.push_back(child)
 	update_visuals()
 
 
@@ -34,7 +35,7 @@ func _gui_input(event: InputEvent) -> void:
 			dragging = false
 	elif event is InputEventMouseMotion:
 		if dragging:
-			global_position += event.relative
+			global_position = (global_position + event.relative).clamp(Vector2.ZERO, get_viewport_rect().size - size)
 
 
 func _on_right_button_pressed() -> void:

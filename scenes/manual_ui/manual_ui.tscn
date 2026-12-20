@@ -1,80 +1,181 @@
 [gd_scene format=3 uid="uid://i0bukkc2hr03"]
 
+[ext_resource type="Texture2D" uid="uid://hngfowque3ye" path="res://assets/safe_screen/safe_manual.png" id="1_jw7ap"]
 [ext_resource type="Script" uid="uid://dbp0gs6mu33ho" path="res://scenes/manual_ui/manual.gd" id="1_tqghs"]
+[ext_resource type="Texture2D" uid="uid://db4gmir3kuaak" path="res://assets/safe_screen/manual_close_button.png" id="3_ypgx3"]
+[ext_resource type="Texture2D" uid="uid://4fy328opwdaw" path="res://assets/safe_screen/manual_close_button_hover.png" id="4_wvmj0"]
+[ext_resource type="Texture2D" uid="uid://cjaral50x41qo" path="res://assets/safe_screen/manual_left_button.png" id="5_j1l6a"]
+[ext_resource type="Texture2D" uid="uid://qoeoo3khv1fu" path="res://assets/safe_screen/manual_left_button_hover.png" id="6_dqqx3"]
+[ext_resource type="Texture2D" uid="uid://1kv3xdxsa3cc" path="res://assets/safe_screen/manual_left_button_disabled.png" id="7_jejof"]
+[ext_resource type="Texture2D" uid="uid://bochfoq6nl61p" path="res://assets/safe_screen/manual_right_button.png" id="8_hue7t"]
+[ext_resource type="Texture2D" uid="uid://c5okmys2mhp2m" path="res://assets/safe_screen/manual_right_button_hover.png" id="9_scgbr"]
+[ext_resource type="Texture2D" uid="uid://d3bmm72225k87" path="res://assets/safe_screen/manual_right_button_disabled.png" id="10_peior"]
+[ext_resource type="FontFile" uid="uid://i7s13atoi05e" path="res://assets/font/cortado-12-bold-r2.ttf" id="11_wvmj0"]
+[ext_resource type="Texture2D" uid="uid://w3o6v1x041rx" path="res://assets/manual/manual_title.png" id="12_j1l6a"]
+[ext_resource type="Texture2D" uid="uid://bst3h32isbigk" path="res://assets/manual/everstash_logo.png" id="13_hue7t"]
+[ext_resource type="Texture2D" uid="uid://bgyepubxp0pkh" path="res://assets/manual/smithsons_logo.png" id="14_scgbr"]
+[ext_resource type="Texture2D" uid="uid://lh8duta3jbpm" path="res://assets/manual/lokt_logo.png" id="15_peior"]
 
 [node name="ManualLayer" type="CanvasLayer" unique_id=1473284828]
 layer = 20
 
-[node name="Manual" type="PanelContainer" parent="." unique_id=1279004157]
+[node name="Manual" type="Control" parent="." unique_id=688080232]
 unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(300, 350)
-custom_maximum_size = Vector2(300, 350)
+layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = -175.0
-offset_right = 150.0
-offset_bottom = 175.0
+offset_left = -156.0
+offset_top = -82.0
+offset_right = 149.0
+offset_bottom = 65.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_tqghs")
 
-[node name="MarginContainer" type="MarginContainer" parent="Manual" unique_id=725928155]
-layout_mode = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
+[node name="BookTextureRect" type="TextureRect" parent="Manual" unique_id=393391098]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 310.0
+offset_bottom = 179.0
+texture = ExtResource("1_jw7ap")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Manual/MarginContainer" unique_id=1669924724]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Manual/MarginContainer/VBoxContainer" unique_id=1370601257]
-layout_mode = 2
-
-[node name="CloseButton" type="Button" parent="Manual/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1660395824]
+[node name="CloseButton" type="TextureButton" parent="Manual" unique_id=310176542]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_left = 5.0
+offset_top = 2.0
+offset_right = 18.0
+offset_bottom = 17.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-text = "x"
+texture_normal = ExtResource("3_ypgx3")
+texture_hover = ExtResource("4_wvmj0")
 
-[node name="Label" type="Label" parent="Manual/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1104493022]
-layout_mode = 2
-size_flags_horizontal = 3
+[node name="LeftButton" type="TextureButton" parent="Manual" unique_id=1752162734]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 5.0
+offset_top = 144.0
+offset_right = 18.0
+offset_bottom = 156.0
+texture_normal = ExtResource("5_j1l6a")
+texture_hover = ExtResource("6_dqqx3")
+texture_disabled = ExtResource("7_jejof")
+
+[node name="RightButton" type="TextureButton" parent="Manual" unique_id=1406547370]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 287.0
+offset_top = 143.0
+offset_right = 300.0
+offset_bottom = 155.0
+texture_normal = ExtResource("8_hue7t")
+texture_hover = ExtResource("9_scgbr")
+texture_disabled = ExtResource("10_peior")
+
+[node name="Pages" type="Control" parent="Manual" unique_id=1791452220]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 1
-text = "SAFE CRACKING FOR DUMMIES"
+mouse_behavior_recursive = 1
+
+[node name="Title" type="Control" parent="Manual/Pages" unique_id=683130405]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Manual/Pages/Title" unique_id=343151102]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 63.0
+offset_right = 119.0
+offset_bottom = 83.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("11_wvmj0")
+bbcode_enabled = true
+text = "Safe Cracking
+[font_size=10]by Vincent Lokt[/font_size]"
+scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="Manual/MarginContainer/VBoxContainer" unique_id=1878540207]
-layout_mode = 2
-size_flags_vertical = 3
+[node name="TextureRect" type="TextureRect" parent="Manual/Pages/Title" unique_id=1318779439]
+layout_mode = 0
+offset_left = 211.0
+offset_top = 29.0
+offset_right = 251.0
+offset_bottom = 101.0
+texture = ExtResource("12_j1l6a")
 
-[node name="LeftButton" type="Button" parent="Manual/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=155911125]
-unique_name_in_owner = true
-layout_mode = 2
-text = "<"
-
-[node name="ScrollContainer" type="ScrollContainer" parent="Manual/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1117262890]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Contents" type="RichTextLabel" parent="Manual/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer" unique_id=912640390]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+[node name="EverStash" type="Control" parent="Manual/Pages" unique_id=1915228594]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 1
 
-[node name="RightButton" type="Button" parent="Manual/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1114268655]
-unique_name_in_owner = true
-layout_mode = 2
-text = ">"
+[node name="TextureRect" type="TextureRect" parent="Manual/Pages/EverStash" unique_id=614575473]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 4.0
+offset_right = 116.0
+offset_bottom = 28.0
+texture = ExtResource("13_hue7t")
+stretch_mode = 2
+
+[node name="Smithsons" type="Control" parent="Manual/Pages" unique_id=1085598788]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="Manual/Pages/Smithsons" unique_id=1648186650]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 4.0
+offset_right = 116.0
+offset_bottom = 28.0
+texture = ExtResource("14_scgbr")
+stretch_mode = 2
+
+[node name="Lokt" type="Control" parent="Manual/Pages" unique_id=486549618]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="Manual/Pages/Lokt" unique_id=2108139468]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 6.0
+offset_right = 95.0
+offset_bottom = 34.0
+texture = ExtResource("15_peior")
+stretch_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1647275091]
 anchors_preset = 3
@@ -96,7 +197,7 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Manual"
 
-[connection signal="pressed" from="Manual/MarginContainer/VBoxContainer/HBoxContainer/CloseButton" to="Manual" method="_on_close_button_pressed"]
-[connection signal="pressed" from="Manual/MarginContainer/VBoxContainer/HBoxContainer2/LeftButton" to="Manual" method="_on_left_button_pressed"]
-[connection signal="pressed" from="Manual/MarginContainer/VBoxContainer/HBoxContainer2/RightButton" to="Manual" method="_on_right_button_pressed"]
+[connection signal="pressed" from="Manual/CloseButton" to="Manual" method="_on_close_button_pressed"]
+[connection signal="pressed" from="Manual/LeftButton" to="Manual" method="_on_left_button_pressed"]
+[connection signal="pressed" from="Manual/RightButton" to="Manual" method="_on_right_button_pressed"]
 [connection signal="pressed" from="MarginContainer/ToggleButton" to="Manual" method="_on_toggle_button_pressed"]
