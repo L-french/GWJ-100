@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://cqcche737v5eh" path="res://scenes/levels/room_screen/room_screen.gd" id="1_dbcl7"]
 [ext_resource type="PackedScene" uid="uid://cxrc4eno5xeis" path="res://scenes/levels/room_screen/safe_button.tscn" id="1_u2qga"]
 [ext_resource type="Texture2D" uid="uid://dsxqtmokq6be7" path="res://assets/room_screen/room.png" id="2_ne88u"]
+[ext_resource type="Script" uid="uid://bkine5744r40r" path="res://scenes/levels/room_screen/audio.gd" id="3_j15ky"]
 [ext_resource type="PackedScene" uid="uid://i0bukkc2hr03" path="res://scenes/manual_ui/manual_ui.tscn" id="3_m4oo5"]
+[ext_resource type="Texture2D" uid="uid://f6gixthqn7eg" path="res://assets/safe_screen/noise.png" id="4_7apfn"]
 [ext_resource type="PackedScene" uid="uid://dyf3qh5vp8fhp" path="res://scenes/clock/clock.tscn" id="4_bb8ei"]
+[ext_resource type="Texture2D" uid="uid://d083v6p7q5yjq" path="res://assets/room_screen/speech_bubble.png" id="5_7apfn"]
 
 [node name="RoomScreen" type="Node2D" unique_id=729203804]
 script = ExtResource("1_dbcl7")
@@ -13,6 +16,29 @@ script = ExtResource("1_dbcl7")
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("2_ne88u")
+
+[node name="Audio" type="Node2D" parent="." unique_id=183025262]
+script = ExtResource("3_j15ky")
+
+[node name="NoiseSprite1" type="Sprite2D" parent="Audio" unique_id=1936998583]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(120, 109)
+rotation = -0.13788101
+texture = ExtResource("4_7apfn")
+
+[node name="NoiseSprite2" type="Sprite2D" parent="Audio" unique_id=2028415664]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(117.999985, 385.00003)
+rotation = 1.415462
+texture = ExtResource("4_7apfn")
+
+[node name="SpeechSprite" type="Sprite2D" parent="Audio" unique_id=1586751062]
+unique_name_in_owner = true
+visible = false
+position = Vector2(146, 195)
+texture = ExtResource("5_7apfn")
 
 [node name="RopeButton" type="Button" parent="." unique_id=933858555]
 unique_name_in_owner = true

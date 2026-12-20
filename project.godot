@@ -30,6 +30,7 @@ RunData="*uid://wh657cwtv5l6"
 PersistentData="*uid://dbhu0dxwqvq1x"
 SceneConstructors="*uid://j23rx468ux4h"
 InputSwitcher="*uid://dlxuctbbx6j76"
+AudioBus="*uid://bpgar5bfn2ofb"
 
 [debug]
 

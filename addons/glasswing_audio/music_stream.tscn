@@ -1,4 +1,9 @@
 [gd_scene format=3 uid="uid://dkb820gv2n1eh"]
 
+[ext_resource type="AudioStream" uid="uid://p0dwmjphqa2g" path="res://assets/audio/101_music_full.ogg" id="1_lm3v3"]
+
 [node name="MusicPlayer" type="AudioStreamPlayer" unique_id=1903228757]
+stream = ExtResource("1_lm3v3")
+volume_db = -7.0
+autoplay = true
 bus = &"Music"

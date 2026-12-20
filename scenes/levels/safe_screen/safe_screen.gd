@@ -47,6 +47,8 @@ var _click_positions: Array[int] = []
 
 
 func animate_click() -> void:
+	AudioBus.click_player.play()
+
 	if _noise_tween:
 		_noise_tween.kill()
 	_noise_tween = create_tween() \
