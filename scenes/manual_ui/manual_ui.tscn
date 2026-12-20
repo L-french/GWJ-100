@@ -21,6 +21,7 @@ layer = 20
 
 [node name="Manual" type="Control" parent="." unique_id=688080232]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
