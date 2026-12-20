@@ -110,9 +110,9 @@ offset_top = 36.0
 offset_right = 307.0
 offset_bottom = 355.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "You must find all ten evidence files within various safes in the Midtown Bank vault.
+text = "You must find all ten evidence files within various safes in the Midtown Bank vault. You can find hints to the ones you don't know how to crack using the manual(lower left corner) or finding hints in safes.
 
-Your intrusion will not be revealed for about four minutes. You will fail if you take any longer than that.
+You won't get caught if you get out before five minutes pass. You will fail if you take any longer than that.
 
 The revolution is riding on this mission, agent.
 Do not lose this fight."
