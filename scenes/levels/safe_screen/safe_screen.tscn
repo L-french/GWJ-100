@@ -32,12 +32,10 @@ script = ExtResource("1_pphw4")
 
 [node name="Closed" type="Node2D" parent="." unique_id=1553126556]
 unique_name_in_owner = true
-visible = false
 
 [node name="ClosedUI" type="CanvasLayer" parent="Closed" unique_id=1346190499]
 unique_name_in_owner = true
 layer = -1
-visible = false
 
 [node name="Background" type="TextureRect" parent="Closed/ClosedUI" unique_id=739692324]
 offset_right = 960.0
@@ -673,6 +671,7 @@ text = "Go Back"
 
 [connection signal="safe_cracked" from="." to="." method="_on_safe_cracked"]
 [connection signal="pressed" from="Closed/ClosedUI/CodeContainer/VBoxContainer/ResetButton" to="." method="_on_reset_button_pressed"]
+[connection signal="pressed" from="Closed/ClosedUI/CodeContainer/VBoxContainer/SubmitButton" to="." method="_on_submit_button_pressed"]
 [connection signal="segment_changed" from="Closed/DialBackground/Dial" to="." method="_on_dial_segment_changed"]
 [connection signal="pressed" from="OpenUI/TreasureButton" to="." method="_on_treasure_button_pressed"]
 [connection signal="pressed" from="OpenUI/NoteButton" to="." method="_on_note_button_pressed"]

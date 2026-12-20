@@ -106,8 +106,8 @@ func _on_dial_segment_changed(new_segment: int, direction: Dial.Direction) -> vo
 	if _click_positions.has(new_segment):
 		animate_click()
 
-	if current_code == target_code:
-		safe_cracked.emit()
+	# if current_code == target_code:
+	# 	safe_cracked.emit()
 
 
 func refresh_click_positions() -> void:
@@ -208,3 +208,8 @@ func _on_treasure_button_pressed() -> void:
 
 func _on_note_button_pressed() -> void:
 	%NoteBackground.visible = not %NoteBackground.visible
+
+
+func _on_submit_button_pressed() -> void:
+	if current_code == target_code:
+		safe_cracked.emit()
