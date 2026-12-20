@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://c5ntwkwb28bn8"]
 
 [ext_resource type="Script" uid="uid://cghhi4dc7s27i" path="res://scenes/levels/main_menu/main_menu.gd" id="1_tsenr"]
+[ext_resource type="FontFile" uid="uid://i7s13atoi05e" path="res://assets/font/cortado-12-bold-r2.ttf" id="2_6wim1"]
+[ext_resource type="Texture2D" uid="uid://c5nthf5jthrww" path="res://assets/safe_screen/dial_background.png" id="3_d6m5w"]
+[ext_resource type="Texture2D" uid="uid://dhqev8rqfmlpd" path="res://assets/safe_screen/dial_up_arrow.png" id="4_vesay"]
 
 [node name="MainMenu" type="Control" unique_id=487829289]
 layout_mode = 3
@@ -51,6 +54,226 @@ custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Quit"
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=16396691]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -283.0
+offset_right = 590.0
+grow_vertical = 0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Label" type="Label" parent="MarginContainer2" unique_id=1556247778]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+theme_override_fonts/font = ExtResource("2_6wim1")
+theme_override_font_sizes/font_size = 160
+text = "SAFE
+CRACKER"
+
+[node name="DialBackground" type="Sprite2D" parent="." unique_id=659771428]
+unique_name_in_owner = true
+position = Vector2(520, 201)
+texture = ExtResource("3_d6m5w")
+offset = Vector2(0.5, 0.5)
+
+[node name="Dial" type="Node2D" parent="DialBackground" unique_id=403222699]
+unique_name_in_owner = true
+
+[node name="Tick0" type="Node2D" parent="DialBackground/Dial" unique_id=1160860850]
+
+[node name="Polygon2D" type="Polygon2D" parent="DialBackground/Dial/Tick0" unique_id=59018325]
+position = Vector2(-1, -135)
+color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+polygon = PackedVector2Array(0, 0, 3, 0, 3, 9, 0, 9)
+
+[node name="Label" type="Label" parent="DialBackground/Dial/Tick0" unique_id=1857091458]
+offset_left = -2.0
+offset_top = -124.0
+offset_right = 6.0
+offset_bottom = -112.0
+theme_override_fonts/font = ExtResource("2_6wim1")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tick1" type="Node2D" parent="DialBackground/Dial" unique_id=1470401039]
+rotation = 0.62831855
+
+[node name="Polygon2D" type="Polygon2D" parent="DialBackground/Dial/Tick1" unique_id=360843299]
+position = Vector2(-1, -135)
+color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+polygon = PackedVector2Array(0, 0, 3, 0, 3, 9, 0, 9)
+
+[node name="Label" type="Label" parent="DialBackground/Dial/Tick1" unique_id=559682723]
+offset_left = -2.0
+offset_top = -124.0
+offset_right = 6.0
+offset_bottom = -112.0
+theme_override_fonts/font = ExtResource("2_6wim1")
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tick2" type="Node2D" parent="DialBackground/Dial" unique_id=1623651538]
+rotation = 1.2566371
+
+[node name="Polygon2D" type="Polygon2D" parent="DialBackground/Dial/Tick2" unique_id=305436538]
+position = Vector2(-1, -135)
+color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+polygon = PackedVector2Array(0, 0, 3, 0, 3, 9, 0, 9)
+
+[node name="Label" type="Label" parent="DialBackground/Dial/Tick2" unique_id=1211534816]
+offset_left = -2.0
+offset_top = -124.0
+offset_right = 6.0
+offset_bottom = -112.0
+theme_override_fonts/font = ExtResource("2_6wim1")
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tick3" type="Node2D" parent="DialBackground/Dial" unique_id=694392054]
+rotation = 1.8849556
+
+[node name="Polygon2D" type="Polygon2D" parent="DialBackground/Dial/Tick3" unique_id=1623472520]
+position = Vector2(-1, -135)
+color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+polygon = PackedVector2Array(0, 0, 3, 0, 3, 9, 0, 9)
+
+[node name="Label" type="Label" parent="DialBackground/Dial/Tick3" unique_id=59180503]
+offset_left = -2.0
+offset_top = -124.0
+offset_right = 6.0
+offset_bottom = -112.0
+theme_override_fonts/font = ExtResource("2_6wim1")
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tick4" type="Node2D" parent="DialBackground/Dial" unique_id=2083909469]
+rotation = 2.5132742
+
+[node name="Polygon2D" type="Polygon2D" parent="DialBackground/Dial/Tick4" unique_id=880103190]
+position = Vector2(-1, -135)
+color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+polygon = PackedVector2Array(0, 0, 3, 0, 3, 9, 0, 9)
+
+[node name="Label" type="Label" parent="DialBackground/Dial/Tick4" unique_id=2097801222]
+offset_left = -2.0
+offset_top = -124.0
+offset_right = 6.0
+offset_bottom = -112.0
+theme_override_fonts/font = ExtResource("2_6wim1")
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tick5" type="Node2D" parent="DialBackground/Dial" unique_id=126205927]
+rotation = 3.1415927
+
+[node name="Polygon2D" type="Polygon2D" parent="DialBackground/Dial/Tick5" unique_id=1810399969]
+position = Vector2(-1, -135)
+color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+polygon = PackedVector2Array(0, 0, 3, 0, 3, 9, 0, 9)
+
+[node name="Label" type="Label" parent="DialBackground/Dial/Tick5" unique_id=496814475]
+offset_left = -2.0
+offset_top = -124.0
+offset_right = 6.0
+offset_bottom = -112.0
+theme_override_fonts/font = ExtResource("2_6wim1")
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tick6" type="Node2D" parent="DialBackground/Dial" unique_id=1860857804]
+rotation = 3.7699113
+
+[node name="Polygon2D" type="Polygon2D" parent="DialBackground/Dial/Tick6" unique_id=834576049]
+position = Vector2(-1, -135)
+color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+polygon = PackedVector2Array(0, 0, 3, 0, 3, 9, 0, 9)
+
+[node name="Label" type="Label" parent="DialBackground/Dial/Tick6" unique_id=262406152]
+offset_left = -2.0
+offset_top = -124.0
+offset_right = 6.0
+offset_bottom = -112.0
+theme_override_fonts/font = ExtResource("2_6wim1")
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Underline" type="Polygon2D" parent="DialBackground/Dial/Tick6" unique_id=956187686]
+polygon = PackedVector2Array(-2, -114, 4, -114, 4, -113, -2, -113)
+
+[node name="Tick7" type="Node2D" parent="DialBackground/Dial" unique_id=866447026]
+rotation = 4.3982296
+
+[node name="Polygon2D" type="Polygon2D" parent="DialBackground/Dial/Tick7" unique_id=883837608]
+position = Vector2(-1, -135)
+color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+polygon = PackedVector2Array(0, 0, 3, 0, 3, 9, 0, 9)
+
+[node name="Label" type="Label" parent="DialBackground/Dial/Tick7" unique_id=282054280]
+offset_left = -2.0
+offset_top = -124.0
+offset_right = 6.0
+offset_bottom = -112.0
+theme_override_fonts/font = ExtResource("2_6wim1")
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tick8" type="Node2D" parent="DialBackground/Dial" unique_id=123849683]
+rotation = 5.0265484
+
+[node name="Polygon2D" type="Polygon2D" parent="DialBackground/Dial/Tick8" unique_id=738190292]
+position = Vector2(-1, -135)
+color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+polygon = PackedVector2Array(0, 0, 3, 0, 3, 9, 0, 9)
+
+[node name="Label" type="Label" parent="DialBackground/Dial/Tick8" unique_id=815899677]
+offset_left = -2.0
+offset_top = -124.0
+offset_right = 6.0
+offset_bottom = -112.0
+theme_override_fonts/font = ExtResource("2_6wim1")
+text = "8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tick9" type="Node2D" parent="DialBackground/Dial" unique_id=305467885]
+rotation = 5.6548667
+
+[node name="Polygon2D" type="Polygon2D" parent="DialBackground/Dial/Tick9" unique_id=1557078620]
+position = Vector2(-1, -135)
+color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+polygon = PackedVector2Array(0, 0, 3, 0, 3, 9, 0, 9)
+
+[node name="Label" type="Label" parent="DialBackground/Dial/Tick9" unique_id=833012589]
+offset_left = -2.0
+offset_top = -124.0
+offset_right = 6.0
+offset_bottom = -112.0
+theme_override_fonts/font = ExtResource("2_6wim1")
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Underline" type="Polygon2D" parent="DialBackground/Dial/Tick9" unique_id=678827835]
+polygon = PackedVector2Array(-2, -114, 4, -114, 4, -113, -2, -113)
+
+[node name="UpArrowSprite2D" type="Sprite2D" parent="DialBackground/Dial" unique_id=824799683]
+position = Vector2(0, -36)
+texture = ExtResource("4_vesay")
+offset = Vector2(0.5, 0.5)
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]

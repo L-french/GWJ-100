@@ -1,10 +1,16 @@
 extends Control
 
+@onready var dial: Sprite2D = %DialBackground
+
 
 func _ready() -> void:
 	# We don't want a quit button when playing in a web browser
 	if OS.has_feature("web"):
 		%QuitButton.queue_free()
+
+
+func _process(delta: float) -> void:
+	dial.rotation_degrees += delta * 20
 
 
 func _on_start_button_pressed() -> void:
