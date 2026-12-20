@@ -290,14 +290,14 @@ layout_mode = 0
 offset_left = 179.0
 offset_top = 31.0
 offset_right = 298.0
-offset_bottom = 112.0
+offset_bottom = 126.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("12_scgbr")
 theme_override_font_sizes/normal_font_size = 12
 bbcode_enabled = true
 text = "	These are the same for each digit. Rotate the dial a full revolution and count the clicks. That's the code number.
 
-Do this three times in a row to crack the safe."
+	Do this three times in a row to crack the safe."
 scroll_active = false
 
 [node name="Lokt" type="Control" parent="Manual/Pages" unique_id=486549618]

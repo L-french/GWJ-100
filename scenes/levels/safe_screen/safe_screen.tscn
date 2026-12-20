@@ -11,7 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://b2jqvfdxddfee" path="res://assets/safe_screen/number_line_vertical.png" id="5_oxcjv"]
 [ext_resource type="Texture2D" uid="uid://jeyjjqhkllg" path="res://assets/safe_screen/reset_button.png" id="6_tl7qt"]
 [ext_resource type="Texture2D" uid="uid://d1qu8c4b3gxpe" path="res://assets/safe_screen/reset_button_pressed.png" id="7_6ace7"]
+[ext_resource type="Texture2D" uid="uid://ba2g4e6y8r6mj" path="res://assets/safe_screen/submit_button.png" id="8_7gydx"]
 [ext_resource type="Texture2D" uid="uid://c5nthf5jthrww" path="res://assets/safe_screen/dial_background.png" id="9_kfpa1"]
+[ext_resource type="Texture2D" uid="uid://cw3v32w3n4juo" path="res://assets/safe_screen/submit_button_pressed.png" id="9_kxvd3"]
 [ext_resource type="Texture2D" uid="uid://bst3h32isbigk" path="res://assets/manual/everstash_logo.png" id="10_e78y7"]
 [ext_resource type="Texture2D" uid="uid://bgyepubxp0pkh" path="res://assets/manual/smithsons_logo.png" id="11_hw3uk"]
 [ext_resource type="FontFile" uid="uid://i7s13atoi05e" path="res://assets/font/cortado-12-bold-r2.ttf" id="11_oxcjv"]
@@ -55,7 +57,7 @@ theme_override_constants/margin_left = 300
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Closed/ClosedUI/CodeContainer" unique_id=603611943]
 layout_mode = 2
-theme_override_constants/separation = 30
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="Closed/ClosedUI/CodeContainer/VBoxContainer" unique_id=609476544]
@@ -287,6 +289,25 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Reset"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubmitButton" type="TextureButton" parent="Closed/ClosedUI/CodeContainer/VBoxContainer" unique_id=91801734]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("8_7gydx")
+texture_pressed = ExtResource("9_kxvd3")
+
+[node name="SubmitLabel" type="Label" parent="Closed/ClosedUI/CodeContainer/VBoxContainer/SubmitButton" unique_id=180845375]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Submit"
 horizontal_alignment = 1
 vertical_alignment = 1
 
