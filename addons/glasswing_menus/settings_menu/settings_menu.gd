@@ -2,7 +2,7 @@ extends PanelContainer
 
 signal closed()
 
-@onready var window_mode_button: OptionButton = %WindowModeButton
+# @onready var window_mode_button: OptionButton = %WindowModeButton
 @onready var main_vol_slider: Slider = %MainVolSlider
 @onready var sfx_vol_slider: Slider = %SFXVolSlider
 @onready var music_vol_slider: Slider = %MusicVolSlider
@@ -30,16 +30,15 @@ func _on_sfx_vol_slider_value_changed(value: float) -> void:
 func _on_main_vol_slider_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), value)
 
-
-func _on_window_mode_button_item_selected(index: int) -> void:
-	var text = window_mode_button.get_item_text(index)
-	match text:
-		"Exclusive Fullscreen":
-			get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN
-		"Windowed":
-			get_window().mode = Window.MODE_MAXIMIZED
-		_:
-			get_window().mode = Window.MODE_FULLSCREEN
+# func _on_window_mode_button_item_selected(index: int) -> void:
+# 	var text = window_mode_button.get_item_text(index)
+# 	match text:
+# 		"Exclusive Fullscreen":
+# 			get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN
+# 		"Windowed":
+# 			get_window().mode = Window.MODE_MAXIMIZED
+# 		_:
+# 			get_window().mode = Window.MODE_FULLSCREEN
 
 
 func _on_close_button_pressed() -> void:

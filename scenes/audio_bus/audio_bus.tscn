@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bpgar5bfn2ofb"]
+
+[ext_resource type="AudioStream" uid="uid://s0bep7m8og3q" path="res://assets/audio/sfx_202_tick_low_long.wav" id="1_7yqwl"]
+[ext_resource type="Script" uid="uid://pwost85hkt2l" path="res://scenes/audio_bus/audio_bus.gd" id="1_r2h1d"]
+[ext_resource type="AudioStream" uid="uid://c5wr6pnjwf447" path="res://assets/audio/sfx_405_pound.wav" id="3_wkc1u"]
+
+[node name="AudioBus" type="Node2D" unique_id=2030733736]
+script = ExtResource("1_r2h1d")
+
+[node name="ClickPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1934965195]
+unique_name_in_owner = true
+stream = ExtResource("1_7yqwl")
+volume_db = -5.0
+
+[node name="PoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1234234805]
+unique_name_in_owner = true
+stream = ExtResource("3_wkc1u")
