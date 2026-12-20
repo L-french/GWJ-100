@@ -58,6 +58,7 @@ folder_colors={
 [gui]
 
 theme/custom="uid://ddhp08ibd8sup"
+theme/custom_font="uid://m1ra18i7gygt"
 
 [input]
 
