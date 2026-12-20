@@ -1,6 +1,6 @@
 extends MarginContainer
 
-const TIME_LIMIT = 5 * 60 * 1000
+const TIME_LIMIT = 10 * 60 * 1000
 
 @onready var label: Label = %Label
 
