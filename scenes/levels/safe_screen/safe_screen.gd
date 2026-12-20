@@ -110,6 +110,13 @@ func _on_dial_segment_changed(new_segment: int, direction: Dial.Direction) -> vo
 func refresh_click_positions() -> void:
 	_click_positions.clear()
 
+	if RunData.state.last_safe:
+		if (
+			RunData.state.last_safe.tier == RunData.SafeDefinition.Tier.ONE
+			or RunData.state.last_safe.tier == RunData.SafeDefinition.Tier.THREE
+		):
+			return
+
 	var target_index := 0
 	if current_code.size() > 1 and current_code[0] == target_code[0]:
 		target_index = 1
