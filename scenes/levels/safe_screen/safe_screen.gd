@@ -100,9 +100,11 @@ func refresh_click_positions() -> void:
 	
 	var matching: Array[int]
 	for i in range(3):
-		var current_num: int = 0
+		var current_num: int
 		if current_code.size() > i:
 			current_num = current_code[i]
+		else:
+			break
 		if target_code[matching.size()] == current_num:
 			matching.push_back(current_num)
 		else:
