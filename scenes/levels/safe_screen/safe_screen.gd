@@ -3,16 +3,16 @@ extends Node2D
 signal safe_cracked()
 
 const number_lines: Array[Array] = [
-	[0, 1, 2, 4, 5, 6],		# 0
-	[2, 5],					# 1
-	[0, 2, 3, 4, 6],		# 2
-	[0, 2, 3, 5, 6],		# 3
-	[1, 2, 3, 5],			# 4
-	[0, 1, 3, 5, 6],		# 5
-	[0, 1, 3, 4, 5, 6],		# 6
-	[0, 2, 5],				# 7
-	[0, 1, 2, 3, 4, 5, 6],	# 8
-	[0, 1, 2, 3, 5],		# 9
+	[0, 1, 2, 4, 5, 6], # 0
+	[2, 5], # 1
+	[0, 2, 3, 4, 6], # 2
+	[0, 2, 3, 5, 6], # 3
+	[1, 2, 3, 5], # 4
+	[0, 1, 3, 5, 6], # 5
+	[0, 1, 3, 4, 5, 6], # 6
+	[0, 2, 5], # 7
+	[0, 1, 2, 3, 4, 5, 6], # 8
+	[0, 1, 2, 3, 5], # 9
 ]
 
 @onready var number_label: Label = %NumberLabel
@@ -50,10 +50,10 @@ func animate_click() -> void:
 	noise_sprite.self_modulate.a = 1.0
 	var inital_pos := noise_sprite.position
 	var initial_scale := noise_sprite.scale
-	
+
 	noise_sprite.position += Vector2(10, -10)
 	noise_sprite.scale = Vector2(initial_scale.x * 1.1, initial_scale.y * 1.1)
-	
+
 	_noise_tween.tween_property(noise_sprite, "self_modulate:a", 0.0, 0.5)
 	_noise_tween.tween_property(noise_sprite, "position", inital_pos, 0.5)
 	_noise_tween.tween_property(noise_sprite, "scale", initial_scale, 0.5)
@@ -68,7 +68,7 @@ func _ready() -> void:
 		number_label.text = "#%02d" % def.number
 		note_label.text = def.note
 		_opened = def.is_opened
-	
+
 	if _opened:
 		closed_node.visible = false
 		closed_ui.visible = false
@@ -83,21 +83,21 @@ func _on_dial_segment_changed(new_segment: int, direction: Dial.Direction) -> vo
 		if current_code.is_empty():
 			current_code.push_back(0)
 		current_code[current_code.size() - 1] = new_segment
-	
+
 	_last_direction = direction
 	update_label(current_code)
-	
+
 	refresh_click_positions()
 	if _click_positions.has(new_segment):
 		animate_click()
-	
+
 	if current_code == target_code:
 		safe_cracked.emit()
 
 
 func refresh_click_positions() -> void:
 	_click_positions.clear()
-	
+
 	var matching: Array[int]
 	for i in range(3):
 		var current_num: int
@@ -109,20 +109,21 @@ func refresh_click_positions() -> void:
 			matching.push_back(current_num)
 		else:
 			matching.clear()
-	
-	match target_code[matching.size()]:
-		1:
-			_click_positions = [1]
-		2:
-			_click_positions = [1, 4]
-		3:
-			_click_positions = [1, 3, 5]
-		4:
-			_click_positions = [2, 3, 5, 6]
-		5:
-			_click_positions = [1, 2, 3, 4, 5]
-		6:
-			_click_positions = [1, 2, 3, 4, 5, 6]
+
+	if matching.size() < target_code.size():
+		match target_code[matching.size()]:
+			1:
+				_click_positions = [1]
+			2:
+				_click_positions = [1, 4]
+			3:
+				_click_positions = [1, 3, 5]
+			4:
+				_click_positions = [2, 3, 5, 6]
+			5:
+				_click_positions = [1, 2, 3, 4, 5]
+			6:
+				_click_positions = [1, 2, 3, 4, 5, 6]
 
 
 func update_label(values: Array[int]) -> void:
@@ -148,12 +149,12 @@ func _on_safe_cracked() -> void:
 	print("Opened!")
 	closed_node.visible = false
 	closed_ui.visible = false
-	
+
 	# TODO: We probably want an easier way of getting a safe of a particular number
 	for safe in RunData.state.layout.safes:
 		if safe.number == RunData.state.last_safe.number:
 			safe.is_opened = true
-	
+
 	if RunData.state.last_safe.is_goal:
 		RunData.state.is_escape_possible = true
 
