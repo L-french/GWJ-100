@@ -85,6 +85,8 @@ func _ready() -> void:
 		closed_node.visible = false
 		closed_ui.visible = false
 
+	refresh_click_positions()
+
 
 func _on_dial_segment_changed(new_segment: int, direction: Dial.Direction) -> void:
 	if direction >= 0 and direction != _last_direction:
@@ -124,6 +126,8 @@ func refresh_click_positions() -> void:
 		target_index = 2
 
 	match target_code[target_index]:
+		0:
+			_click_positions = []
 		1:
 			_click_positions = [1]
 		2:
@@ -136,6 +140,12 @@ func refresh_click_positions() -> void:
 			_click_positions = [1, 2, 3, 4, 5]
 		6:
 			_click_positions = [1, 2, 3, 4, 5, 6]
+		7:
+			_click_positions = [1, 2, 3, 4, 5, 6, 7]
+		8:
+			_click_positions = [1, 2, 3, 4, 5, 6, 7, 8]
+		9:
+			_click_positions = [1, 2, 3, 4, 5, 6, 7, 8, 9]
 
 
 func update_label(values: Array[int]) -> void:
