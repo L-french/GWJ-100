@@ -24,6 +24,7 @@ const number_lines: Array[Array] = [
 @onready var closed_node: Node2D = %Closed
 @onready var closed_ui: CanvasLayer = %ClosedUI
 @onready var dial: Dial = %Dial
+@onready var treasure_collect_label: Label = %TreasureCollectLabel
 
 @onready var noise_sprite: Sprite2D = %NoiseSprite
 var _noise_tween: Tween
@@ -187,9 +188,21 @@ func _on_return_button_pressed() -> void:
 
 func _on_treasure_button_pressed() -> void:
 	if RunData.state.last_safe:
+		treasure_collect_label.text = "+%d" % RunData.state.last_safe.treasure
 		RunData.state.score += RunData.state.last_safe.treasure
 		RunData.state.last_safe.treasure = 0
 	AudioBus.treasure_player.play()
+
+	%TreasureButton.disabled = true
+	treasure_collect_label.visible = true
+	var tween := treasure_collect_label.create_tween()
+	tween.tween_property(
+		treasure_collect_label,
+		"position",
+		treasure_collect_label.position - Vector2(0, 30),
+		1.0,
+	)
+	await tween.finished
 	%TreasureButton.queue_free()
 
 
